@@ -1690,7 +1690,7 @@ x112553
 $ { date &amp; } | sed <span class="hljs-string">&apos;s/^/X/g&apos;</span>                     <span class="hljs-comment"># OK</span>
 XFri Nov <span class="hljs-number">20</span> <span class="hljs-number">18</span>:<span class="hljs-number">05</span>:<span class="hljs-number">12</span> KST <span class="hljs-number">2020</span>
 </code></pre>
-<p>&#xB610;&#xD55C;  <code>&amp;&amp;</code>, <code>||</code> &#xC55E;&#xC5D0;&#xC11C; &#xC2E4;&#xD589;&#xB420; &#xACBD;&#xC6B0; &#xC885;&#xB8CC; &#xC0C1;&#xD0DC; &#xAC12;&#xC740; &#xD56D;&#xC0C1; <code>true</code> &#xC640; &#xAC19;&#xAC8C; &#xB429;&#xB2C8;&#xB2E4;.</p>
+<p>&#xB610;&#xD55C; &#xC870;&#xAC74;&#xC2DD;&#xC5D0;&#xC11C; &#xC0AC;&#xC6A9;&#xB420; &#xACBD;&#xC6B0; &#xC885;&#xB8CC; &#xC0C1;&#xD0DC; &#xAC12;&#xC740; &#xD56D;&#xC0C1; <code>true</code> &#xC640; &#xAC19;&#xAC8C; &#xB429;&#xB2C8;&#xB2E4;.</p>
 <pre><code class="lang-bash"><span class="hljs-comment"># false &#xBA85;&#xB839;&#xC774;&#xC9C0;&#xB9CC; echo 111 &#xAC00; &#xC2E4;&#xD589;&#xB41C;&#xB2E4;.</span>
 $ { <span class="hljs-literal">false</span> &amp; } &amp;&amp; <span class="hljs-built_in">echo</span> <span class="hljs-number">111</span>; <span class="hljs-built_in">echo</span> <span class="hljs-number">222</span>
 <span class="hljs-number">111</span>
@@ -1699,6 +1699,9 @@ $ { <span class="hljs-literal">false</span> &amp; } &amp;&amp; <span class="hljs
 <span class="hljs-comment"># false &#xBA85;&#xB839;&#xC774;&#xC9C0;&#xB9CC; echo 111 &#xB294; &#xC2E4;&#xD589;&#xB418;&#xC9C0; &#xC54A;&#xB294;&#xB2E4;.</span>
 $ { <span class="hljs-literal">false</span> &amp; } || <span class="hljs-built_in">echo</span> <span class="hljs-number">111</span>; <span class="hljs-built_in">echo</span> <span class="hljs-number">222</span>
 <span class="hljs-number">222</span>
+
+$ ( <span class="hljs-keyword">if</span> <span class="hljs-literal">false</span> &amp; <span class="hljs-keyword">then</span> <span class="hljs-built_in">echo</span> <span class="hljs-number">111</span>; <span class="hljs-keyword">else</span> <span class="hljs-built_in">echo</span> <span class="hljs-number">222</span>; <span class="hljs-keyword">fi</span> )
+<span class="hljs-number">111</span>
 </code></pre>
 <h4 id="&#xBA85;&#xB839;-&#xCE58;&#xD658;-&#xC5D0;&#xC11C;&#xC758;-background-&#xC2E4;&#xD589;">&#xBA85;&#xB839; &#xCE58;&#xD658; &#xC5D0;&#xC11C;&#xC758; background &#xC2E4;&#xD589;</h4>
 <p>&#xBA85;&#xB839; &#xCE58;&#xD658;&#xC5D0;&#xC11C; background &#xB85C; &#xBA85;&#xB839;&#xC744; &#xC2E4;&#xD589;&#xD558;&#xBA74; &#xBA85;&#xB839; &#xCE58;&#xD658; &#xD30C;&#xC774;&#xD504;&#xC640; &#xBA85;&#xB839;&#xC758; stdout &#xC774;
