@@ -2076,11 +2076,11 @@ sys     <span class="hljs-number">0</span>m0<span class="hljs-number">.538</span
 
 <span class="hljs-preprocessor">#<span class="hljs-keyword">define</span> COMMAND <span class="hljs-string">&quot;sed -En &apos;/MemAvail/{ s/([0-9]+)|./\\1/g; p; Q }&apos; /proc/meminfo&quot;</span></span>
 
-<span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">GET_MEM_SIZE</span><span class="hljs-params">(size_t *var)</span> 
+<span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">get_memavailable</span><span class="hljs-params">(<span class="hljs-keyword">unsigned</span> <span class="hljs-keyword">long</span> *var)</span> 
 </span>{
     <span class="hljs-keyword">char</span> buf[<span class="hljs-number">15</span>];
     FILE *fp = popen(COMMAND, <span class="hljs-string">&quot;r&quot;</span>);
-    *var = atoi(fgets(buf, <span class="hljs-keyword">sizeof</span> buf, fp));
+    *var = strtoul(fgets(buf, <span class="hljs-keyword">sizeof</span> buf, fp), <span class="hljs-literal">NULL</span>, <span class="hljs-number">10</span>);
     pclose(fp);
 }
 
@@ -2088,8 +2088,8 @@ sys     <span class="hljs-number">0</span>m0<span class="hljs-number">.538</span
 </span>{
     <span class="hljs-keyword">int</span> num = argc &gt; <span class="hljs-number">1</span> ? atoi(argv[<span class="hljs-number">1</span>]) : <span class="hljs-number">1</span>;
 
-    <span class="hljs-keyword">size_t</span> size1, size2;
-    GET_MEM_SIZE(&amp;size1);
+    <span class="hljs-keyword">unsigned</span> <span class="hljs-keyword">long</span> size1, size2;
+    get_memavailable(&amp;size1);
 
     <span class="hljs-keyword">pid_t</span> childpid;
     <span class="hljs-keyword">for</span> (<span class="hljs-keyword">int</span> i = <span class="hljs-number">1</span>; i &lt;= num; i++) {
@@ -2097,8 +2097,8 @@ sys     <span class="hljs-number">0</span>m0<span class="hljs-number">.538</span
         <span class="hljs-keyword">if</span> (childpid == <span class="hljs-number">0</span>) pause();
     }
 
-    GET_MEM_SIZE(&amp;size2);
-    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%zd KB\n&quot;</span>, size1 - size2);
+    get_memavailable(&amp;size2);
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%lu KB\n&quot;</span>, size1 - size2);
     kill(<span class="hljs-number">0</span>, SIGTERM);
 }
 --------------------------------------------------------------
@@ -2112,11 +2112,11 @@ sys     <span class="hljs-number">0</span>m0<span class="hljs-number">.538</span
 
 <span class="hljs-preprocessor">#<span class="hljs-keyword">define</span> COMMAND <span class="hljs-string">&quot;sed -En &apos;/MemAvail/{ s/([0-9]+)|./\\1/g; p; Q }&apos; /proc/meminfo&quot;</span></span>
 
-<span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">GET_MEM_SIZE</span><span class="hljs-params">(size_t *var)</span> 
+<span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">get_memavailable</span><span class="hljs-params">(<span class="hljs-keyword">unsigned</span> <span class="hljs-keyword">long</span> *var)</span> 
 </span>{
     <span class="hljs-keyword">char</span> buf[<span class="hljs-number">15</span>];
     FILE *fp = popen(COMMAND, <span class="hljs-string">&quot;r&quot;</span>);
-    *var = atoi(fgets(buf, <span class="hljs-keyword">sizeof</span> buf, fp));
+    *var = strtoul(fgets(buf, <span class="hljs-keyword">sizeof</span> buf, fp), <span class="hljs-literal">NULL</span>, <span class="hljs-number">10</span>);
     pclose(fp);
 }
 
@@ -2129,15 +2129,15 @@ sys     <span class="hljs-number">0</span>m0<span class="hljs-number">.538</span
 </span>{
     <span class="hljs-keyword">int</span> num = argc &gt; <span class="hljs-number">1</span> ? atoi(argv[<span class="hljs-number">1</span>]) : <span class="hljs-number">1</span>;
 
-    <span class="hljs-keyword">size_t</span> size1, size2;
-    GET_MEM_SIZE(&amp;size1);
+    <span class="hljs-keyword">unsigned</span> <span class="hljs-keyword">long</span> size1, size2;
+    get_memavailable(&amp;size1);
 
     <span class="hljs-keyword">pthread_t</span> thread;
     <span class="hljs-keyword">for</span> (<span class="hljs-keyword">int</span> i = <span class="hljs-number">1</span>; i &lt;= num; i++)
         pthread_create(&amp;thread, <span class="hljs-literal">NULL</span>, runfunc, (<span class="hljs-keyword">void</span> *)(<span class="hljs-keyword">uintptr_t</span>) i);
 
-    GET_MEM_SIZE(&amp;size2);
-    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%zd KB\n&quot;</span>, size1 - size2);
+    get_memavailable(&amp;size2);
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%lu KB\n&quot;</span>, size1 - size2);
     kill(getpid(), SIGTERM);
 }
 ----------------------------------------------------------------
