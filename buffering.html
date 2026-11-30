@@ -1618,31 +1618,31 @@ sort &#xD55C; &#xACB0;&#xACFC;&#xB97C; &#xD30C;&#xC77C;&#xB85C; &#xC800;&#xC7A5;
 &#xB3D9;&#xC77C;&#xD55C; &#xC791;&#xC5C5;&#xC744; &#xD30C;&#xC77C;&#xBA85;&#xC744; &#xBC14;&#xAFB8;&#xC5B4; &#xB450; &#xBC88; &#xC9C4;&#xD589;&#xD55C; &#xD6C4;&#xC5D0; <code>ls</code> &#xB97C; &#xD574;&#xBCF4;&#xBA74; &#xD30C;&#xC77C; &#xC0AC;&#xC774;&#xC988;&#xB294; &#xAC19;&#xAC8C;
 &#xB098;&#xC624;&#xC9C0;&#xB9CC; <code>diff</code> &#xD55C; &#xACB0;&#xACFC;&#xB294; &#xB450; &#xD30C;&#xC77C; &#xB0B4;&#xC6A9;&#xC774; &#xB2E4;&#xB974;&#xB2E4;&#xACE0; &#xB098;&#xC635;&#xB2C8;&#xB2E4;.
 &#xC5B4;&#xB5BB;&#xAC8C; &#xC218;&#xC815;&#xD574;&#xC57C; &#xAC19;&#xAC8C; &#xB420;&#xAE4C;&#xC694;?</p>
-<pre><code class="lang-bash">$ ( man gcc | sed -n <span class="hljs-string">&apos;/Option Summary/,/Machine-Dependent Options/p&apos;</span> &amp;
-/usr/lib/gcc/x86_64-linux-gnu/<span class="hljs-number">9</span>/cc1 --help &amp;            <span class="hljs-comment"># 9 &#xB294; gcc &#xBC84;&#xC804; </span>
+<pre><code class="lang-bash">$ ( gcc --help=common | sed -n <span class="hljs-string">&apos;1,$p&apos;</span> &amp;
+gcc --help=optimizers &amp;
 gcc --help=warnings &amp; ) | sort &gt; A1
 
-$ ( man gcc | sed -n <span class="hljs-string">&apos;/Option Summary/,/Machine-Dependent Options/p&apos;</span> &amp;
-/usr/lib/gcc/x86_64-linux-gnu/<span class="hljs-number">9</span>/cc1 --help &amp;
+$ ( gcc --help=common | sed -n <span class="hljs-string">&apos;1,$p&apos;</span> &amp;
+gcc --help=optimizers &amp;
 gcc --help=warnings &amp; ) | sort &gt; A2
 
 $ ls <span class="hljs-operator">-l</span> A1 A2
--rw-rw-r-- <span class="hljs-number">1</span> mug896 mug896 <span class="hljs-number">126402</span> <span class="hljs-number">2020</span>-<span class="hljs-number">04</span>-<span class="hljs-number">12</span> <span class="hljs-number">09</span>:<span class="hljs-number">39</span> A1
--rw-rw-r-- <span class="hljs-number">1</span> mug896 mug896 <span class="hljs-number">126402</span> <span class="hljs-number">2020</span>-<span class="hljs-number">04</span>-<span class="hljs-number">12</span> <span class="hljs-number">09</span>:<span class="hljs-number">39</span> A2
+-rw-rw-r-- <span class="hljs-number">1</span> mug896 mug896 <span class="hljs-number">160233</span> <span class="hljs-number">2026</span>-<span class="hljs-number">11</span>-<span class="hljs-number">30</span> <span class="hljs-number">14</span>:<span class="hljs-number">08</span> A1
+-rw-rw-r-- <span class="hljs-number">1</span> mug896 mug896 <span class="hljs-number">160233</span> <span class="hljs-number">2026</span>-<span class="hljs-number">11</span>-<span class="hljs-number">30</span> <span class="hljs-number">14</span>:<span class="hljs-number">08</span> A2
 
 $ diff A1 A2   <span class="hljs-comment"># &#xB450; &#xD30C;&#xC77C;&#xC758; &#xC0AC;&#xC774;&#xC988;&#xB294; &#xAC19;&#xC9C0;&#xB9CC; &#xB0B4;&#xC6A9;&#xC774; &#xD2C0;&#xB9AC;&#xB2E4;.</span>
-<span class="hljs-number">74</span>c74
-&lt;         argument is constant literal zero and the second is not.
----
-&gt;         argumle     default <span class="hljs-number">0</span> minimum <span class="hljs-number">0</span> maximum <span class="hljs-number">1</span>
+<span class="hljs-number">243</span>a244
+&gt;                               equivalents.
+<span class="hljs-number">725</span>a727
+&gt;                               with special dataflow analysis.
 . . .
 ----------------------------------------------------
 
 <span class="hljs-comment"># &#xB610;&#xB294; &#xB2E4;&#xC74C;&#xACFC; &#xAC19;&#xC774; &#xC2E4;&#xD589;</span>
 $ mkfifo mypipe
 
-$ ( man gcc | sed -n <span class="hljs-string">&apos;/Option Summary/,/Machine-Dependent Options/p&apos;</span> &gt; mypipe &amp;
-/usr/lib/gcc/x86_64-linux-gnu/<span class="hljs-number">9</span>/cc1 --help &gt; mypipe &amp;
+$ ( gcc --help=common | sed -n <span class="hljs-string">&apos;1,$p&apos;</span> &gt; mypipe &amp;
+gcc --help=optimizers &gt; mypipe &amp;
 gcc --help=warnings &gt; mypipe &amp; sort mypipe &gt; A1 )
 . . .
 </code></pre>
@@ -1659,17 +1659,17 @@ read &#xAC00; 1 byte &#xC529;&#xB418;&#xBBC0;&#xB85C; &#xC18D;&#xB3C4;&#xAC00; &
 &#xB300;&#xC2E0;&#xC5D0; <code>stdbuf</code> &#xBA85;&#xB839;&#xC744; &#xC0AC;&#xC6A9;&#xD558;&#xBA74; full buffered read &#xAC00; &#xB429;&#xB2C8;&#xB2E4;.</p>
 </blockquote>
 <pre><code class="lang-bash"><span class="hljs-comment"># &apos;stdbuf -oL&apos; &#xBA85;&#xB839;&#xC744; &#xC0AC;&#xC6A9;&#xD558;&#xC5EC; stdout &#xCD9C;&#xB825;&#xC744; &#xB77C;&#xC778; &#xB2E8;&#xC704;&#xB85C; &#xD569;&#xB2C8;&#xB2E4;.</span>
-$ ( man gcc | stdbuf -oL sed -n <span class="hljs-string">&apos;/Option Summary/,/Machine-Dependent Options/p&apos;</span> &amp;
-stdbuf -oL /usr/lib/gcc/x86_64-linux-gnu/<span class="hljs-number">9</span>/cc1 --help &amp;
+$ ( gcc --help=common | stdbuf -oL sed -n <span class="hljs-string">&apos;1,$p&apos;</span> &amp;
+stdbuf -oL gcc --help=optimizers &amp;
 stdbuf -oL gcc --help=warnings &amp; ) | sort &gt; A1
 
-$ ( man gcc | stdbuf -oL sed -n <span class="hljs-string">&apos;/Option Summary/,/Machine-Dependent Options/p&apos;</span> &amp;
-stdbuf -oL /usr/lib/gcc/x86_64-linux-gnu/<span class="hljs-number">9</span>/cc1 --help &amp;
+$ ( gcc --help=common | stdbuf -oL sed -n <span class="hljs-string">&apos;1,$p&apos;</span> &amp;
+stdbuf -oL gcc --help=optimizers &amp;
 stdbuf -oL gcc --help=warnings &amp; ) | sort &gt; A2
 
 $ ls <span class="hljs-operator">-l</span> A1 A2
--rw-rw-r-- <span class="hljs-number">1</span> mug896 mug896 <span class="hljs-number">126402</span> <span class="hljs-number">2020</span>-<span class="hljs-number">04</span>-<span class="hljs-number">12</span> <span class="hljs-number">09</span>:<span class="hljs-number">58</span> A1
--rw-rw-r-- <span class="hljs-number">1</span> mug896 mug896 <span class="hljs-number">126402</span> <span class="hljs-number">2020</span>-<span class="hljs-number">04</span>-<span class="hljs-number">12</span> <span class="hljs-number">09</span>:<span class="hljs-number">58</span> A2
+-rw-rw-r-- <span class="hljs-number">1</span> mug896 mug896 <span class="hljs-number">160233</span> <span class="hljs-number">2026</span>-<span class="hljs-number">11</span>-<span class="hljs-number">30</span> <span class="hljs-number">14</span>:<span class="hljs-number">18</span> A1
+-rw-rw-r-- <span class="hljs-number">1</span> mug896 mug896 <span class="hljs-number">160233</span> <span class="hljs-number">2026</span>-<span class="hljs-number">11</span>-<span class="hljs-number">30</span> <span class="hljs-number">14</span>:<span class="hljs-number">18</span> A2
 
 $ diff A1 A2
 
@@ -1684,17 +1684,17 @@ $ <span class="hljs-built_in">echo</span> $?
 <pre><code class="lang-bash"><span class="hljs-comment"># IFS= &#xB97C; &#xC0AD;&#xC81C;&#xD558;&#xBA74; &#xB77C;&#xC778;&#xC5D0; &#xD3EC;&#xD568;&#xB41C; leading, trailing spaces &#xAC00; &#xC81C;&#xAC70;&#xB429;&#xB2C8;&#xB2E4;.</span>
 $ <span class="hljs-function"><span class="hljs-title">writeline</span></span> () { <span class="hljs-built_in">local</span> line; <span class="hljs-keyword">while</span> IFS= <span class="hljs-built_in">read</span> -r line; <span class="hljs-keyword">do</span> <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$line</span>&quot;</span>; <span class="hljs-keyword">done</span> ;}
 
-$ ( man gcc | sed -n <span class="hljs-string">&apos;/Option Summary/,/Machine-Dependent Options/p&apos;</span> | writeline &amp;
-/usr/lib/gcc/x86_64-linux-gnu/<span class="hljs-number">9</span>/cc1 --help | writeline &amp;
-gcc --help=warnings | writeline &amp; ) | sort &gt; A1
+$ ( gcc --help=common | stdbuf -oL sed -n <span class="hljs-string">&apos;1,$p&apos;</span> | writeline &amp;
+stdbuf -oL gcc --help=optimizers | writeline &amp;
+stdbuf -oL gcc --help=warnings | writeline &amp; ) | sort &gt; A1
 
-$ ( man gcc | sed -n <span class="hljs-string">&apos;/Option Summary/,/Machine-Dependent Options/p&apos;</span> | writeline &amp;
-/usr/lib/gcc/x86_64-linux-gnu/<span class="hljs-number">9</span>/cc1 --help | writeline &amp;
-gcc --help=warnings | writeline &amp; ) | sort &gt; A2
+$ ( gcc --help=common | stdbuf -oL sed -n <span class="hljs-string">&apos;1,$p&apos;</span> | writeline &amp;
+stdbuf -oL gcc --help=optimizers | writeline &amp;
+stdbuf -oL gcc --help=warnings | writeline &amp; ) | sort &gt; A2
 
 $ ls <span class="hljs-operator">-l</span> A1 A2
--rw-rw-r-- <span class="hljs-number">1</span> mug896 mug896 <span class="hljs-number">126402</span> <span class="hljs-number">2020</span>-<span class="hljs-number">04</span>-<span class="hljs-number">12</span> <span class="hljs-number">10</span>:<span class="hljs-number">52</span> A1
--rw-rw-r-- <span class="hljs-number">1</span> mug896 mug896 <span class="hljs-number">126402</span> <span class="hljs-number">2020</span>-<span class="hljs-number">04</span>-<span class="hljs-number">12</span> <span class="hljs-number">10</span>:<span class="hljs-number">52</span> A2
+-rw-rw-r-- <span class="hljs-number">1</span> mug896 mug896 <span class="hljs-number">160233</span> <span class="hljs-number">2026</span>-<span class="hljs-number">11</span>-<span class="hljs-number">30</span> <span class="hljs-number">14</span>:<span class="hljs-number">21</span> A1
+-rw-rw-r-- <span class="hljs-number">1</span> mug896 mug896 <span class="hljs-number">160233</span> <span class="hljs-number">2026</span>-<span class="hljs-number">11</span>-<span class="hljs-number">30</span> <span class="hljs-number">14</span>:<span class="hljs-number">21</span> A2
 
 $ diff A1 A2
 
