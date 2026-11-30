@@ -1434,6 +1434,18 @@ until <span class="hljs-built_in">read</span> -r line
 <span class="hljs-keyword">do</span>
     ...
 <span class="hljs-keyword">done</span>
+----------------------------------------------------
+
+<span class="hljs-keyword">for</span> std <span class="hljs-keyword">in</span> c++<span class="hljs-number">98</span> c++<span class="hljs-number">11</span> c++<span class="hljs-number">14</span> c++<span class="hljs-number">17</span> c++<span class="hljs-number">20</span> c++<span class="hljs-number">23</span> c++<span class="hljs-number">26</span>
+<span class="hljs-keyword">do</span>
+    <span class="hljs-comment"># if &#xBB38;&#xC5D0; &#xD30C;&#xC774;&#xD504; &#xC0AC;&#xC6A9;</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">echo</span> <span class="hljs-string">&apos;int main() {}&apos;</span> | g++ -std=<span class="hljs-variable">$std</span> -x c++ -fsyntax-only - <span class="hljs-number">2</span>&gt;/dev/null
+    <span class="hljs-keyword">then</span>
+        <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$std</span> : &#xC9C0;&#xC6D0;&quot;</span>
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$std</span> : &#xBBF8;&#xC9C0;&#xC6D0;&quot;</span>
+    <span class="hljs-keyword">fi</span>
+<span class="hljs-keyword">done</span>
 </code></pre>
 <p><a name="pipe"></a></p>
 <h3 id="pipe-&#xB85C;-&#xC5F0;&#xACB0;&#xB41C;-&#xBA85;&#xB839;&#xC758;-&#xC885;&#xB8CC;-&#xC0C1;&#xD0DC;-&#xAC12;">pipe &#xB85C; &#xC5F0;&#xACB0;&#xB41C; &#xBA85;&#xB839;&#xC758; &#xC885;&#xB8CC; &#xC0C1;&#xD0DC; &#xAC12;</h3>
