@@ -1684,13 +1684,13 @@ $ <span class="hljs-built_in">echo</span> $?
 <pre><code class="lang-bash"><span class="hljs-comment"># IFS= &#xB97C; &#xC0AD;&#xC81C;&#xD558;&#xBA74; &#xB77C;&#xC778;&#xC5D0; &#xD3EC;&#xD568;&#xB41C; leading, trailing spaces &#xAC00; &#xC81C;&#xAC70;&#xB429;&#xB2C8;&#xB2E4;.</span>
 $ <span class="hljs-function"><span class="hljs-title">writeline</span></span> () { <span class="hljs-built_in">local</span> line; <span class="hljs-keyword">while</span> IFS= <span class="hljs-built_in">read</span> -r line; <span class="hljs-keyword">do</span> <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$line</span>&quot;</span>; <span class="hljs-keyword">done</span> ;}
 
-$ ( gcc --help=common | stdbuf -oL sed -n <span class="hljs-string">&apos;1,$p&apos;</span> | writeline &amp;
-stdbuf -oL gcc --help=optimizers | writeline &amp;
-stdbuf -oL gcc --help=warnings | writeline &amp; ) | sort &gt; A1
+$ ( gcc --help=common | sed -n <span class="hljs-string">&apos;1,$p&apos;</span> | writeline &amp;
+gcc --help=optimizers | writeline &amp;
+gcc --help=warnings | writeline &amp; ) | sort &gt; A1
 
-$ ( gcc --help=common | stdbuf -oL sed -n <span class="hljs-string">&apos;1,$p&apos;</span> | writeline &amp;
-stdbuf -oL gcc --help=optimizers | writeline &amp;
-stdbuf -oL gcc --help=warnings | writeline &amp; ) | sort &gt; A2
+$ ( gcc --help=common | sed -n <span class="hljs-string">&apos;1,$p&apos;</span> | writeline &amp;
+gcc --help=optimizers | writeline &amp;
+gcc --help=warnings | writeline &amp; ) | sort &gt; A2
 
 $ ls <span class="hljs-operator">-l</span> A1 A2
 -rw-rw-r-- <span class="hljs-number">1</span> mug896 mug896 <span class="hljs-number">160233</span> <span class="hljs-number">2026</span>-<span class="hljs-number">11</span>-<span class="hljs-number">30</span> <span class="hljs-number">14</span>:<span class="hljs-number">21</span> A1
