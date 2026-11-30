@@ -2094,7 +2094,10 @@ sys     <span class="hljs-number">0</span>m0<span class="hljs-number">.538</span
     <span class="hljs-keyword">pid_t</span> childpid;
     <span class="hljs-keyword">for</span> (<span class="hljs-keyword">int</span> i = <span class="hljs-number">1</span>; i &lt;= num; i++) {
         childpid = fork();
-        <span class="hljs-keyword">if</span> (childpid == <span class="hljs-number">0</span>) pause();
+        <span class="hljs-keyword">switch</span> (childpid) {
+            <span class="hljs-keyword">case</span> -<span class="hljs-number">1</span>: kill(<span class="hljs-number">0</span>, SIGTERM);
+            <span class="hljs-keyword">case</span> <span class="hljs-number">0</span>: pause();
+        }
     }
 
     get_memavailable(&amp;size2);
@@ -2134,7 +2137,8 @@ sys     <span class="hljs-number">0</span>m0<span class="hljs-number">.538</span
 
     <span class="hljs-keyword">pthread_t</span> thread;
     <span class="hljs-keyword">for</span> (<span class="hljs-keyword">int</span> i = <span class="hljs-number">1</span>; i &lt;= num; i++)
-        pthread_create(&amp;thread, <span class="hljs-literal">NULL</span>, runfunc, (<span class="hljs-keyword">void</span> *)(<span class="hljs-keyword">uintptr_t</span>) i);
+        <span class="hljs-keyword">if</span> (pthread_create(&amp;thread, <span class="hljs-literal">NULL</span>, runfunc, (<span class="hljs-keyword">void</span> *)(<span class="hljs-keyword">uintptr_t</span>) i) != <span class="hljs-number">0</span>)
+            <span class="hljs-built_in">exit</span>(<span class="hljs-number">1</span>);
 
     get_memavailable(&amp;size2);
     <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%lu KB\n&quot;</span>, size1 - size2);
