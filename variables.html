@@ -1324,12 +1324,12 @@ $ <span class="hljs-built_in">unset</span> &#xBCC0;&#xC218;&#xBA85;
 <span class="hljs-number">100</span> <span class="hljs-number">100</span> <span class="hljs-number">100</span>                                  <span class="hljs-number">100</span> <span class="hljs-number">100</span> <span class="hljs-number">100</span>
 </code></pre>
 <p>&#xD558;&#xC9C0;&#xB9CC; <code>local</code>, <code>declare</code>, <code>export</code> &#xBA85;&#xB839;&#xC744; &#xC774;&#xC6A9;&#xD558;&#xB294; &#xACBD;&#xC6B0;&#xB294; &#xC801;&#xC6A9;&#xB418;&#xC9C0; &#xC54A;&#xC2B5;&#xB2C8;&#xB2E4;.</p>
-<pre><code class="lang-bash"><span class="hljs-function"><span class="hljs-title">func</span></span>() {
+<pre><code class="lang-bash"><span class="hljs-function"><span class="hljs-title">abc</span></span>() {
     <span class="hljs-built_in">local</span> foo=X100 bar=Y<span class="hljs-variable">$foo</span> zoo=Z<span class="hljs-variable">$bar</span>       <span class="hljs-comment"># local &#xBA85;&#xB839;&#xC5D0; &#xC758;&#xD574; &#xC544;&#xC9C1; foo &#xBCC0;&#xC218;&#xAC00;</span>
     <span class="hljs-built_in">echo</span> <span class="hljs-variable">$foo</span> <span class="hljs-variable">$bar</span> <span class="hljs-variable">$zoo</span>                      <span class="hljs-comment"># &#xC124;&#xC815;&#xC774; &#xC644;&#xB8CC;&#xB41C; &#xC0C1;&#xD0DC;&#xAC00; &#xC544;&#xB2C8;&#xAE30; &#xB54C;&#xBB38;&#xC5D0;</span>
 }                                            <span class="hljs-comment"># bar, zoo &#xBCC0;&#xC218;&#xB294; &#xC124;&#xC815;&#xB418;&#xC9C0; &#xC54A;&#xB294;&#xB2E4;.</span>
 
-$ func
+$ abc
 X100 Y Z
 </code></pre>
 <h4 id="--&#xB97C;-&#xC774;&#xC6A9;&#xD55C;-&#xBCC0;&#xC218;&#xAC12;-&#xC124;&#xC815;">&amp;&amp; , || &#xB97C; &#xC774;&#xC6A9;&#xD55C; &#xBCC0;&#xC218;&#xAC12; &#xC124;&#xC815;</h4>
@@ -1380,21 +1380,20 @@ $ <span class="hljs-built_in">echo</span> <span class="hljs-variable">$ls</span>
 &#xC2A4;&#xD06C;&#xB9BD;&#xD2B8; &#xD30C;&#xC77C;&#xC744; &#xC2E4;&#xD589;&#xD560; &#xB54C;&#xC640; &#xAC19;&#xC774; <a href="process_creation.html#exec">exec</a> &#xC5D0; &#xC758;&#xD574;
 &#xC0DD;&#xC131;&#xB418;&#xB294; &#xD504;&#xB85C;&#xC138;&#xC2A4;&#xC5D0;&#xC11C;&#xB294; &#xC0AC;&#xC6A9;&#xD560; &#xC218; &#xC5C6;&#xC2B5;&#xB2C8;&#xB2E4;.
 &#xC774;&#xB54C;&#xB294; &#xBCC0;&#xC218;&#xB97C; export &#xD574;&#xC57C; &#xC0AC;&#xC6A9;&#xD560; &#xC218; &#xC788;&#xC2B5;&#xB2C8;&#xB2E4;.</p>
-<pre><code class="lang-bash">$ AA=<span class="hljs-number">100</span>                                        $ <span class="hljs-built_in">export</span> AA=<span class="hljs-number">100</span>
+<pre><code class="lang-bash">$ AA=<span class="hljs-number">100</span>                                    $ <span class="hljs-built_in">export</span> AA=<span class="hljs-number">100</span>
 
-$ ( <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;variable AA : <span class="hljs-variable">$AA</span>&quot;</span> )                  $ ( <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;variable AA : <span class="hljs-variable">$AA</span>&quot;</span> )
-variable AA : <span class="hljs-number">100</span>                               variable AA : <span class="hljs-number">100</span>
+$ ( <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;variable AA : <span class="hljs-variable">$AA</span>&quot;</span> )              $ ( <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;variable AA : <span class="hljs-variable">$AA</span>&quot;</span> )
+variable AA : <span class="hljs-number">100</span>                           variable AA : <span class="hljs-number">100</span>
 
-$ bash -c <span class="hljs-string">&apos;echo &quot;variable AA : $AA&quot;&apos;</span>            $ bash -c <span class="hljs-string">&apos;echo &quot;variable AA : $AA&quot;&apos;</span>
-variable AA :                                   variable AA : <span class="hljs-number">100</span>
+$ bash -c <span class="hljs-string">&apos;echo &quot;variable AA : $AA&quot;&apos;</span>        $ bash -c <span class="hljs-string">&apos;echo &quot;variable AA : $AA&quot;&apos;</span>
+variable AA :                               variable AA : <span class="hljs-number">100</span>
 
-$ cat test.sh                                   $ cat test.sh
-<span class="hljs-shebang">#!/bin/bash                                     #!/bin/bash
-</span>
-<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;variable AA : <span class="hljs-variable">$AA</span>&quot;</span>                        <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;variable AA : <span class="hljs-variable">$AA</span>&quot;</span>
+$ cat test.sh                               $ cat test.sh
+<span class="hljs-shebang">#!/bin/bash                                 #!/bin/bash</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;variable AA : <span class="hljs-variable">$AA</span>&quot;</span>                    <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;variable AA : <span class="hljs-variable">$AA</span>&quot;</span>
 
-$ ./test.sh                                     $ ./test.sh 
-variable AA :                                   variable AA : <span class="hljs-number">100</span>
+$ ./test.sh                                 $ ./test.sh 
+variable AA :                               variable AA : <span class="hljs-number">100</span>
 </code></pre>
 <p>&#xBCC0;&#xC218;&#xB97C; export &#xD558;&#xACE0;, &#xCDE8;&#xC18C;&#xD558;&#xACE0;, &#xD655;&#xC778;&#xD558;&#xB294; &#xBC29;&#xBC95;</p>
 <pre><code class="lang-bash"><span class="hljs-comment"># &#xBCC0;&#xC218; export &#xD558;&#xAE30;</span>
@@ -1551,13 +1550,13 @@ $ <span class="hljs-built_in">let</span> DD<span class="hljs-variable">$i</span>
 $ <span class="hljs-built_in">echo</span> <span class="hljs-variable">$DD5</span>
 <span class="hljs-number">500</span>
 
-$ <span class="hljs-function"><span class="hljs-title">f1</span></span>() {
+$ <span class="hljs-function"><span class="hljs-title">abc</span></span>() {
     i=<span class="hljs-number">6</span>
     <span class="hljs-built_in">local</span> EE<span class="hljs-variable">$i</span>=<span class="hljs-number">600</span>    <span class="hljs-comment"># local &#xC0AC;&#xC6A9;</span>
     <span class="hljs-built_in">echo</span> <span class="hljs-variable">$EE6</span>
 }
 
-$ f1
+$ abc
 <span class="hljs-number">600</span>
 </code></pre>
 <h4 id="&#xBCC0;&#xC218;&#xAC12;&#xC73C;&#xB85C;-nul-&#xBB38;&#xC790;&#xB97C;-&#xC800;&#xC7A5;&#xD560;-&#xC218;-&#xC5C6;&#xB2E4;">&#xBCC0;&#xC218;&#xAC12;&#xC73C;&#xB85C; NUL &#xBB38;&#xC790;&#xB97C; &#xC800;&#xC7A5;&#xD560; &#xC218; &#xC5C6;&#xB2E4;.</h4>
@@ -1606,8 +1605,7 @@ $ <span class="hljs-built_in">echo</span> <span class="hljs-variable">$AA</span>
 ......................................................
 
 $ cat test.sh             <span class="hljs-comment"># &#xC2A4;&#xD06C;&#xB9BD;&#xD2B8; &#xD30C;&#xC77C;</span>
-<span class="hljs-shebang">#!/bin/bash
-</span>
+<span class="hljs-shebang">#!/bin/bash</span>
 <span class="hljs-built_in">export</span> AA=<span class="hljs-number">200</span>
 
 $ ./test.sh               <span class="hljs-comment"># &#xC2A4;&#xD06C;&#xB9BD;&#xD2B8; &#xD30C;&#xC77C;&#xB3C4; &#xBCC4;&#xB3C4;&#xC758; &#xD504;&#xB85C;&#xC138;&#xC2A4;&#xC5D0;&#xC11C; &#xC2E4;&#xD589;&#xB418;&#xBBC0;&#xB85C;</span>
@@ -1656,7 +1654,7 @@ $ <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span 
 
 <span class="hljs-shebang">#!/bin/bash
 </span>
-<span class="hljs-function"><span class="hljs-title">func</span></span>() {
+<span class="hljs-function"><span class="hljs-title">abc</span></span>() {
     <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$1</span>&quot;</span>
     <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> <span class="hljs-string">&quot;<span class="hljs-variable">${!2}</span>&quot;</span>; <span class="hljs-keyword">do</span>      <span class="hljs-comment"># !2 -&gt; $2 -&gt; AA[@]</span>
         <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$v</span>&quot;</span>
@@ -1665,7 +1663,7 @@ $ <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span 
 }
 
 AA=(<span class="hljs-number">22</span> <span class="hljs-string">&quot;33 44&quot;</span> <span class="hljs-number">55</span>)
-func <span class="hljs-number">11</span> <span class="hljs-string">&apos;AA[@]&apos;</span> <span class="hljs-number">66</span>
+abc <span class="hljs-number">11</span> <span class="hljs-string">&apos;AA[@]&apos;</span> <span class="hljs-number">66</span>
 
 <span class="hljs-comment">################ output ###############</span>
 <span class="hljs-number">11</span>
@@ -1705,13 +1703,13 @@ f1() : <span class="hljs-built_in">local</span> foo = <span class="hljs-number">
 -------------------------------------------------------------
 <span class="hljs-shebang">#!/bin/bash 
 </span>
-<span class="hljs-function"><span class="hljs-title">func</span></span>() {
+<span class="hljs-function"><span class="hljs-title">abc</span></span>() {
     <span class="hljs-built_in">local</span> -n arr=<span class="hljs-variable">$1</span>
     arr[<span class="hljs-number">1</span>]=<span class="hljs-number">100</span>
 }
 
 AA=(<span class="hljs-number">11</span> <span class="hljs-number">22</span> <span class="hljs-number">33</span> <span class="hljs-number">44</span>)
-func AA
+abc AA
 
 <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> <span class="hljs-string">&quot;<span class="hljs-variable">${AA[@]}</span>&quot;</span>; <span class="hljs-keyword">do</span>
     <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$v</span>&quot;</span>
