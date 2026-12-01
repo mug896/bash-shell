@@ -2009,7 +2009,11 @@ CLONE_FS &#xC740; &#xD30C;&#xC77C;&#xC2DC;&#xC2A4;&#xD15C;&#xC744; &#xACF5;&#xC7
     <span class="hljs-keyword">pthread_t</span> thread[num];
 
     <span class="hljs-keyword">for</span> (<span class="hljs-keyword">int</span> i = <span class="hljs-number">1</span>; i &lt;= num; i++)
-        pthread_create(&amp;thread[i], <span class="hljs-literal">NULL</span>, runfunc, (<span class="hljs-keyword">void</span> *)(<span class="hljs-keyword">uintptr_t</span>) i);
+        <span class="hljs-keyword">if</span> (pthread_create(&amp;thread[i], <span class="hljs-literal">NULL</span>, runfunc, (<span class="hljs-keyword">void</span> *)(<span class="hljs-keyword">uintptr_t</span>) i) != <span class="hljs-number">0</span>)
+        {
+            perror(<span class="hljs-string">&quot;pthread_create()&quot;</span>);
+            <span class="hljs-built_in">exit</span>(<span class="hljs-number">1</span>);
+        }
 
     <span class="hljs-comment">// main &#xC2A4;&#xB808;&#xB4DC;&#xAC00; pthread_exit() &#xC744; &#xD558;&#xBA74; &#xBAA8;&#xB4E0; child &#xC2A4;&#xB808;&#xB4DC;&#xAC00; &#xC885;&#xB8CC;&#xB41C; &#xD6C4;&#xC5D0; &#xC885;&#xB8CC;&#xB429;&#xB2C8;&#xB2E4;.</span>
     pthread_exit(<span class="hljs-literal">NULL</span>);
@@ -2047,7 +2051,7 @@ $ strace -o thread.strace -f -e %process ./a.out <span class="hljs-number">10</s
     <span class="hljs-keyword">for</span> (<span class="hljs-keyword">int</span> i = <span class="hljs-number">1</span>; i &lt;= num; i++) {
         childpid = fork();
         <span class="hljs-keyword">switch</span> (childpid) {
-            <span class="hljs-keyword">case</span> -<span class="hljs-number">1</span>: <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;Error fork()&quot;</span>); <span class="hljs-built_in">exit</span>(<span class="hljs-number">1</span>);
+            <span class="hljs-keyword">case</span> -<span class="hljs-number">1</span>: perror(<span class="hljs-string">&quot;fork()&quot;</span>); <span class="hljs-built_in">exit</span>(<span class="hljs-number">1</span>);
             <span class="hljs-keyword">case</span> <span class="hljs-number">0</span>: <span class="hljs-keyword">goto</span> exit_loop;
         }
     }
@@ -2098,7 +2102,7 @@ sys     <span class="hljs-number">0</span>m0<span class="hljs-number">.538</span
     <span class="hljs-keyword">for</span> (<span class="hljs-keyword">int</span> i = <span class="hljs-number">1</span>; i &lt;= num; i++) {
         childpid = fork();
         <span class="hljs-keyword">switch</span> (childpid) {
-            <span class="hljs-keyword">case</span> -<span class="hljs-number">1</span>: kill(<span class="hljs-number">0</span>, SIGTERM);
+            <span class="hljs-keyword">case</span> -<span class="hljs-number">1</span>: perror(<span class="hljs-string">&quot;fork()&quot;</span>); kill(<span class="hljs-number">0</span>, SIGTERM);
             <span class="hljs-keyword">case</span> <span class="hljs-number">0</span>: pause();
         }
     }
@@ -2141,7 +2145,10 @@ sys     <span class="hljs-number">0</span>m0<span class="hljs-number">.538</span
     <span class="hljs-keyword">pthread_t</span> thread;
     <span class="hljs-keyword">for</span> (<span class="hljs-keyword">int</span> i = <span class="hljs-number">1</span>; i &lt;= num; i++)
         <span class="hljs-keyword">if</span> (pthread_create(&amp;thread, <span class="hljs-literal">NULL</span>, runfunc, (<span class="hljs-keyword">void</span> *)(<span class="hljs-keyword">uintptr_t</span>) i) != <span class="hljs-number">0</span>)
+        {
+            perror(<span class="hljs-string">&quot;pthread_create()&quot;</span>);
             <span class="hljs-built_in">exit</span>(<span class="hljs-number">1</span>);
+        }
 
     get_memavailable(&amp;size2);
     <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%lu KB\n&quot;</span>, size1 - size2);
