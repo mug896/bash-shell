@@ -1544,7 +1544,7 @@ $ binary data.bin <span class="hljs-number">4</span>                   $ cat dat
 
 3. perl &#xBA85;&#xB839;&#xBB38;&#xC5D0;&#xC11C; <span class="hljs-variable">$_</span> &#xBCC0;&#xC218;&#xB294; shell &#xC5D0;&#xC11C; &#xC0AC;&#xC6A9;&#xB418;&#xBBC0;&#xB85C; escape &#xD574;&#xC57C;&#xD569;&#xB2C8;&#xB2E4;.
 </span></code></pre>
-<p>&#xC704;&#xC5D0;&#xC11C; &#xCD9C;&#xB825;&#xD55C; 2&#xC9C4;&#xC218; &#xD30C;&#xC77C;&#xC744; &#xB2E4;&#xC2DC; &#xC6D0;&#xBCF8;&#xD30C;&#xC77C;&#xB85C; &#xB418;&#xB3CC;&#xB9B4;&#xB824;&#xBA74; unpack &#xC744; pack &#xC73C;&#xB85C; &#xD558;&#xBA74;&#xB429;&#xB2C8;&#xB2E4;.</p>
+<p>&#xC704;&#xC5D0;&#xC11C; &#xCD9C;&#xB825;&#xD55C; 2&#xC9C4;&#xC218; &#xD30C;&#xC77C;&#xC744; &#xB2E4;&#xC2DC; &#xC6D0;&#xBCF8;&#xD30C;&#xC77C;&#xB85C; &#xB418;&#xB3CC;&#xB9B4;&#xB824;&#xBA74; <code>unpack</code> &#xC744; <code>pack</code> &#xC73C;&#xB85C; &#xD558;&#xBA74;&#xB429;&#xB2C8;&#xB2E4;.</p>
 <pre><code class="lang-bash">$ binary data.bin <span class="hljs-number">8</span> &gt; data.txt
 
 $ tr <span class="hljs-operator">-d</span> <span class="hljs-string">&apos;[:space:]&apos;</span> &lt; data.txt | perl -<span class="hljs-number">0777</span> <span class="hljs-operator">-ne</span> <span class="hljs-string">&apos;print pack &quot;B*&quot;, $_&apos;</span> &gt; data2.bin

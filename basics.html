@@ -1342,7 +1342,7 @@ commandarg1 arg2 arg3 ...
 <span class="hljs-built_in">command</span> arg1arg2 arg3 ...
 </code></pre>
 <p>&#xBCC4;&#xB85C; &#xC911;&#xC694;&#xD560; &#xAC83; &#xAC19;&#xC9C0; &#xC54A;&#xC740; &#xC774; &#xAC1C;&#xB150;&#xC774; shell script &#xB97C; &#xC791;&#xC131;&#xD560; &#xB54C; &#xC790;&#xC8FC; &#xC624;&#xB958;&#xC758; &#xC6D0;&#xC778;&#xC774; &#xB429;&#xB2C8;&#xB2E4;.
-if &#xBB38;&#xC5D0;&#xC11C; &#xC8FC;&#xB85C; &#xC0AC;&#xC6A9;&#xD558;&#xB294; <code>[</code> &#xB294; &#xD0A4;&#xC6CC;&#xB4DC;&#xAC19;&#xC774; &#xC0DD;&#xACBC;&#xC9C0;&#xB9CC; &#xBA85;&#xB839;&#xC73C;&#xB85C; test &#xC640; &#xB3D9;&#xC77C;&#xD55C; &#xBA85;&#xB839;&#xC785;&#xB2C8;&#xB2E4;.
+if &#xBB38;&#xC5D0;&#xC11C; &#xC8FC;&#xB85C; &#xC0AC;&#xC6A9;&#xD558;&#xB294; <code>[</code> &#xB294; &#xD0A4;&#xC6CC;&#xB4DC;&#xAC19;&#xC774; &#xC0DD;&#xACBC;&#xC9C0;&#xB9CC; &#xBA85;&#xB839;&#xC73C;&#xB85C; <code>test</code> &#xC640; &#xB3D9;&#xC77C;&#xD55C; &#xBA85;&#xB839;&#xC785;&#xB2C8;&#xB2E4;.
 &#xB2E4;&#xB9CC; &#xCC28;&#xC774;&#xC810;&#xC740; &#xB9C8;&#xC9C0;&#xB9C9;&#xC5D0; &#xC778;&#xC218;&#xB85C; <code>]</code> &#xB97C; &#xBD99;&#xC778;&#xB2E4;&#xB294; &#xAC83;&#xC785;&#xB2C8;&#xB2E4;.</p>
 <pre><code class="lang-bash"><span class="hljs-comment"># [ &#xBA85;&#xB839;&#xACFC; &#xCCAB;&#xBC88;&#xC9F8; &#xC778;&#xC218; 10 &#xC744; &#xBD99;&#xC5EC; &#xC0AC;&#xC6A9;&#xD558;&#xC5EC; &#xC624;&#xB958; &#xBC1C;&#xC0DD; (&apos;[10&apos; &#xAC00; &#xBA85;&#xB839; &#xC774;&#xB984;&#xC774; &#xB429;&#xB2C8;&#xB2E4;.)</span>
 $ [<span class="hljs-number">10</span> <span class="hljs-operator">-eq</span> <span class="hljs-number">10</span> ]; <span class="hljs-built_in">echo</span> $?
@@ -1698,7 +1698,7 @@ rm -rf *
 <pre><code class="lang-bash"><span class="hljs-built_in">cd</span> ~/tempdir &amp;&amp; rm -rf *
 
 <span class="hljs-comment"># &#xB4A4;&#xC5D0; &#xC774;&#xC5B4;&#xC9C0;&#xB294; &#xBA85;&#xB839;&#xC774; &#xB9CE;&#xC744; &#xACBD;&#xC6B0;</span>
-<span class="hljs-built_in">cd</span> ~/tempdir || { <span class="hljs-built_in">echo</span> &gt;&amp;<span class="hljs-number">2</span> <span class="hljs-string">&quot;cd ~/tempdir failed&quot;</span>; <span class="hljs-built_in">exit</span> <span class="hljs-number">1</span> ;}
+<span class="hljs-built_in">cd</span> ~/tempdir || { <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;cd ~/tempdir failed&quot;</span> &gt;&amp;<span class="hljs-number">2</span>; <span class="hljs-built_in">exit</span> <span class="hljs-number">1</span> ;}
 . . .
 </code></pre>
 <h3 id="shell-&#xC5D0;&#xC11C;--&#xBB38;&#xC790;&#xB97C;-&#xC774;&#xC6A9;&#xD558;&#xB294;-&#xD655;&#xC7A5;">Shell &#xC5D0;&#xC11C; <code>$</code> &#xBB38;&#xC790;&#xB97C; &#xC774;&#xC6A9;&#xD558;&#xB294; &#xD655;&#xC7A5;</h3>
