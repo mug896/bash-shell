@@ -1504,7 +1504,7 @@ $ python3 -c <span class="hljs-string">&apos;print(10 - - - 3 ** 2)&apos;</span>
 <blockquote>
 <p>&#xAC19;&#xC740; &#xAE30;&#xB2A5;&#xC744; &#xD558;&#xB294; &#xBA85;&#xB839;&#xC73C;&#xB85C; <code>$ xxd -b file</code> &#xAC00; &#xC788;&#xC2B5;&#xB2C8;&#xB2E4;.</p>
 </blockquote>
-<pre><code class="lang-bash">$ binary data.bin                     $ <span class="hljs-built_in">echo</span> &#xD55C;&#xAE00; | binary
+<pre><code class="lang-bash">$ binary data.bin                     $ <span class="hljs-built_in">echo</span> -n &#xD55C;&#xAE00; | binary
 . . .                                 . . .
 $ binary data.bin <span class="hljs-number">4</span>                   $ cat data.bin | binary <span class="hljs-number">4</span>    <span class="hljs-comment"># 4 &#xB294; &#xCEEC;&#xB7FC; &#xAC1C;&#xC218;</span>
 . . .                                 . . .
@@ -1517,19 +1517,19 @@ $ binary data.bin <span class="hljs-number">4</span>                   $ cat dat
         <span class="hljs-built_in">echo</span> <span class="hljs-operator">-e</span> <span class="hljs-string">&quot;\nUsage: <span class="hljs-variable">$FUNCNAME</span> file [cols]\n&quot;</span> &gt;&amp;<span class="hljs-number">2</span>
         <span class="hljs-built_in">return</span> <span class="hljs-number">1</span>
     <span class="hljs-keyword">fi</span>
-    <span class="hljs-built_in">local</span> file cols <span class="hljs-built_in">command</span>    <span class="hljs-comment"># stdin &#xC774; &#xD130;&#xBBF8;&#xB110;&#xC774; &#xC544;&#xB2C8;&#xBA74; cols &#xBCC0;&#xC218;&#xAC12;&#xB9CC; &#xC124;&#xC815;</span>
+    <span class="hljs-built_in">local</span> file cols comm       <span class="hljs-comment"># stdin &#xC774; &#xD130;&#xBBF8;&#xB110;&#xC774; &#xC544;&#xB2C8;&#xBA74; cols &#xBCC0;&#xC218;&#xAC12;&#xB9CC; &#xC124;&#xC815;</span>
     <span class="hljs-built_in">test</span> -t <span class="hljs-number">0</span> &amp;&amp; { file=\<span class="hljs-string">&quot;<span class="hljs-variable">$1</span>\&quot; cols=<span class="hljs-variable">$2</span> ;} || cols=<span class="hljs-variable">$1</span>
-    read -rd &quot;</span><span class="hljs-string">&quot; command &lt;&lt;@
-    perl -lpe &apos;\$_=unpack &quot;</span>B*<span class="hljs-string">&quot;&apos; <span class="hljs-variable">$file</span> | fold -w8
+    read -rd &quot;</span><span class="hljs-string">&quot; comm &lt;&lt;@
+    perl -0777 -ne &apos;print unpack &quot;</span>B*<span class="hljs-string">&quot;, \$_&apos; <span class="hljs-variable">$file</span> | fold -w8
 @
     if test <span class="hljs-variable">$((cols)</span>) -gt 0; then
         local dash
         printf -v dash &quot;</span>%<span class="hljs-variable">${cols}</span>s<span class="hljs-string">&quot;
-        command+=&quot;</span>| paste <span class="hljs-operator">-d</span> <span class="hljs-string">&apos; &apos;</span> <span class="hljs-variable">${dash// / -}</span><span class="hljs-string">&quot;
+        comm+=&quot;</span>| paste <span class="hljs-operator">-d</span> <span class="hljs-string">&apos; &apos;</span> <span class="hljs-variable">${dash// / -}</span><span class="hljs-string">&quot;
     else
-        command+=&quot;</span>| paste <span class="hljs-operator">-s</span> <span class="hljs-operator">-d</span> <span class="hljs-string">&apos; &apos;</span><span class="hljs-string">&quot;
+        comm+=&quot;</span>| paste <span class="hljs-operator">-s</span> <span class="hljs-operator">-d</span> <span class="hljs-string">&apos; &apos;</span><span class="hljs-string">&quot;
     fi
-    eval &quot;</span><span class="hljs-variable">$command</span><span class="hljs-string">&quot;
+    eval &quot;</span><span class="hljs-variable">$comm</span><span class="hljs-string">&quot;
 }
 </span></code></pre>
 <pre><code class="lang-bash"><span class="hljs-number">1</span>. cols &#xBCC0;&#xC218;&#xB294; &#xC635;&#xC158;&#xC778;&#xB370; &#xB9CC;&#xC57D;&#xC5D0; <span class="hljs-keyword">if</span> <span class="hljs-built_in">test</span> <span class="hljs-string">&quot;<span class="hljs-variable">$cols</span>&quot;</span> <span class="hljs-operator">-gt</span> <span class="hljs-number">0</span>; <span class="hljs-keyword">then</span> ... &#xC640;&#xAC19;&#xC774; &#xC791;&#xC131;&#xD55C;&#xB2E4;&#xBA74; cols &#xBCC0;&#xC218;&#xAC12;&#xC774;
@@ -1542,7 +1542,7 @@ $ binary data.bin <span class="hljs-number">4</span>                   $ cat dat
    &#xB530;&#xB77C;&#xC11C; &#xC774;&#xB54C;&#xB294; quotes &#xCC98;&#xB9AC;&#xB97C; <span class="hljs-variable">$file</span> &#xBCC0;&#xC218;&#xAC12;&#xC744; &#xC124;&#xC815;&#xD558;&#xB294; &#xACF3;&#xC5D0;&#xC11C; file=\<span class="hljs-string">&quot;<span class="hljs-variable">$1</span>\&quot; &#xC640;&#xAC19;&#xC774; &#xD574;&#xC90D;&#xB2C8;&#xB2E4;.
    &#xADF8;&#xB7EC;&#xBA74; eval &#xC5D0;&#xC758;&#xD574; &#xBA85;&#xB839;&#xBB38;&#xC774; &#xC2E4;&#xD589;&#xB420;&#xB54C; &#xCD5C;&#xC885; &#xBA85;&#xB839;&#xBB38;&#xC5D0;&#xB294; quotes &#xC774; &#xBD99;&#xAC8C; &#xB429;&#xB2C8;&#xB2E4;.
 
-3. perl -lpe &apos;<span class="hljs-variable">$_</span>=unpack &quot;</span>B*<span class="hljs-string">&quot;&apos; &#xBA85;&#xB839;&#xBB38;&#xC5D0;&#xC11C; <span class="hljs-variable">$_</span> &#xBCC0;&#xC218;&#xB294; shell &#xC5D0;&#xC11C; &#xC0AC;&#xC6A9;&#xB418;&#xBBC0;&#xB85C; escape &#xD574;&#xC57C;&#xD569;&#xB2C8;&#xB2E4;.
+3. perl &#xBA85;&#xB839;&#xBB38;&#xC5D0;&#xC11C; <span class="hljs-variable">$_</span> &#xBCC0;&#xC218;&#xB294; shell &#xC5D0;&#xC11C; &#xC0AC;&#xC6A9;&#xB418;&#xBBC0;&#xB85C; escape &#xD574;&#xC57C;&#xD569;&#xB2C8;&#xB2E4;.
 </span></code></pre>
 
                     
