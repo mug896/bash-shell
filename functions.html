@@ -1304,10 +1304,15 @@ $ { <span class="hljs-built_in">echo</span> hello; <span class="hljs-built_in">e
 
 <span class="hljs-comment"># &#xCCAB;&#xBC88;&#xC9F8; &#xBA85;&#xB839;&#xB9CC; &#xC2DC;&#xAC04; &#xCE21;&#xC815;&#xC774; &#xB41C;&#xB2E4;</span>
 $ time sleep <span class="hljs-number">2</span> &amp;&amp; sleep <span class="hljs-number">3</span>
+real    <span class="hljs-number">0</span>m2.<span class="hljs-number">004</span>s
+user    <span class="hljs-number">0</span>m0.<span class="hljs-number">001</span>s
+sys     <span class="hljs-number">0</span>m0.<span class="hljs-number">003</span>s
 
 <span class="hljs-comment"># { ;} &#xC548;&#xC5D0; &#xC788;&#xB294; &#xBA85;&#xB839;&#xC774; &#xBAA8;&#xB450; &#xCE21;&#xC815;&#xB41C;&#xB2E4;.</span>
 $ time { sleep <span class="hljs-number">2</span> &amp;&amp; sleep <span class="hljs-number">3</span> ;}
-
+real    <span class="hljs-number">0</span>m5.<span class="hljs-number">010</span>s
+user    <span class="hljs-number">0</span>m0.<span class="hljs-number">002</span>s
+sys     <span class="hljs-number">0</span>m0.<span class="hljs-number">007</span>s
 
 <span class="hljs-comment"># &#xBA85;&#xB839; &#xADF8;&#xB8F9;&#xC744; &#xD558;&#xB098;&#xC758; &#xC9E7;&#xC740; &#xC774;&#xB984;&#xC73C;&#xB85C; &#xC0AC;&#xC6A9; ( &#xD568;&#xC218;&#xC815;&#xC758; ) </span>
 { 
