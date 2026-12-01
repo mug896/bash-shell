@@ -1793,21 +1793,21 @@ e805c26ff46c6e138e3<span class="hljs-built_in">cd</span>198cff281ea <span class=
 &#xC774;&#xAC83;&#xB3C4; &#xD558;&#xB098;&#xC758; &#xD65C;&#xC6A9; &#xBC29;&#xBC95;&#xC774;&#xAE30; &#xB54C;&#xBB38;&#xC5D0; )</p>
 <pre><code class="lang-sh">$ perl <span class="hljs-operator">-l</span> - &lt;&lt;\@
 <span class="hljs-variable">$foo</span> = <span class="hljs-number">100</span>;
-<span class="hljs-variable">$bar</span> = qq(it is <span class="hljs-string">&quot;worth&quot;</span> <span class="hljs-variable">$foo</span>);    <span class="hljs-comment"># &quot;qq&quot; &#xB294; double quote &#xC5D0; &#xD574;&#xB2F9;</span>
-<span class="hljs-built_in">print</span> <span class="hljs-variable">$bar</span>;                       <span class="hljs-comment"># $bar = &quot;it is \&quot;worth\&quot; $foo&quot; &#xC640; &#xB3D9;&#xC77C;</span>
+<span class="hljs-variable">$bar</span> = qq(it is <span class="hljs-string">&quot;worth&quot;</span> <span class="hljs-string">&apos;$foo&apos;</span>);    <span class="hljs-comment"># &quot;qq&quot; &#xB294; double quote &#xC5D0; &#xD574;&#xB2F9;</span>
+<span class="hljs-built_in">print</span> <span class="hljs-variable">$bar</span>;
 @
-it is <span class="hljs-string">&quot;worth&quot;</span> <span class="hljs-number">100</span>
+it is <span class="hljs-string">&quot;worth&quot;</span> <span class="hljs-string">&apos;100&apos;</span>
 
 $ perl <span class="hljs-operator">-l</span> - &lt;&lt;\@
 <span class="hljs-variable">$foo</span> = <span class="hljs-number">100</span>;
-<span class="hljs-variable">$bar</span> = q(it is <span class="hljs-string">&apos;worth&apos;</span> <span class="hljs-variable">$foo</span>);     <span class="hljs-comment"># &quot;q&quot; &#xB294; single quote &#xC5D0; &#xD574;&#xB2F9;</span>
-<span class="hljs-built_in">print</span> <span class="hljs-variable">$bar</span>;                       <span class="hljs-comment"># $bar = &apos;it is \&apos;worth\&apos; $foo&apos; &#xC640; &#xB3D9;&#xC77C;</span>
+<span class="hljs-variable">$bar</span> = q(it is <span class="hljs-string">&quot;worth&quot;</span> <span class="hljs-string">&apos;$foo&apos;</span>);     <span class="hljs-comment"># &quot;q&quot; &#xB294; single quote &#xC5D0; &#xD574;&#xB2F9;</span>
+<span class="hljs-built_in">print</span> <span class="hljs-variable">$bar</span>;
 @
-it is <span class="hljs-string">&apos;worth&apos;</span> <span class="hljs-variable">$foo</span>
+it is <span class="hljs-string">&quot;worth&quot;</span> <span class="hljs-string">&apos;$foo&apos;</span>
 
 $ perl <span class="hljs-operator">-l</span> - &lt;&lt;\@
 <span class="hljs-variable">$res</span> = qx(date --date=<span class="hljs-string">&quot;2 year ago&quot;</span>);    <span class="hljs-comment"># &quot;qx&quot; &#xB294; backtick &#xC5D0; &#xD574;&#xB2F9;</span>
-<span class="hljs-built_in">print</span> <span class="hljs-variable">$res</span>;                             <span class="hljs-comment"># res=`date --date=&quot;2 year age&quot;` &#xC640; &#xAC19;&#xC740; &#xD615;&#xD0DC;</span>
+<span class="hljs-built_in">print</span> <span class="hljs-variable">$res</span>;
 @
 Sun Nov <span class="hljs-number">15</span> <span class="hljs-number">14</span>:<span class="hljs-number">27</span>:<span class="hljs-number">26</span> KST <span class="hljs-number">2020</span>
 </code></pre>
