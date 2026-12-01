@@ -1432,23 +1432,25 @@ $ find * -name <span class="hljs-string">&apos;*.o&apos;</span> -exec rm <span c
 <ul>
 <li><strong>logical NOT</strong></li>
 </ul>
-<pre><code class="lang-bash">$ [ <span class="hljs-number">1</span> = <span class="hljs-number">1</span> ]; <span class="hljs-built_in">echo</span> $?
+<pre><code class="lang-bash">$ [ <span class="hljs-string">&quot;abc&quot;</span> = <span class="hljs-string">&quot;abc&quot;</span> ]; <span class="hljs-built_in">echo</span> $?
 <span class="hljs-number">0</span>
-$ ! [ <span class="hljs-number">1</span> = <span class="hljs-number">1</span> ]; <span class="hljs-built_in">echo</span> $?    <span class="hljs-comment"># &#xBA85;&#xB839; &#xC704;&#xCE58;&#xC5D0;&#xC11C; &#xC0AC;&#xC6A9;&#xB418;&#xBA74; logical NOT &#xD0A4;&#xC6CC;&#xB4DC;</span>
+$ ! [ <span class="hljs-string">&quot;abc&quot;</span> = <span class="hljs-string">&quot;abc&quot;</span> ]; <span class="hljs-built_in">echo</span> $?    <span class="hljs-comment"># &#xBA85;&#xB839; &#xC704;&#xCE58;&#xC5D0;&#xC11C; &#xC0AC;&#xC6A9;&#xB418;&#xBA74; logical NOT &#xD0A4;&#xC6CC;&#xB4DC;</span>
 <span class="hljs-number">1</span>
 
-$ <span class="hljs-keyword">if</span> [ <span class="hljs-number">1</span> = <span class="hljs-number">1</span> ]; <span class="hljs-keyword">then</span> <span class="hljs-built_in">echo</span> <span class="hljs-number">111</span>; <span class="hljs-keyword">else</span> <span class="hljs-built_in">echo</span> <span class="hljs-number">222</span>; <span class="hljs-keyword">fi</span>
+$ <span class="hljs-keyword">if</span> [ <span class="hljs-string">&quot;abc&quot;</span> = <span class="hljs-string">&quot;abc&quot;</span> ]; <span class="hljs-keyword">then</span> <span class="hljs-built_in">echo</span> <span class="hljs-number">111</span>; <span class="hljs-keyword">else</span> <span class="hljs-built_in">echo</span> <span class="hljs-number">222</span>; <span class="hljs-keyword">fi</span>
 <span class="hljs-number">111</span>
-$ <span class="hljs-keyword">if</span> ! [ <span class="hljs-number">1</span> = <span class="hljs-number">1</span> ]; <span class="hljs-keyword">then</span> <span class="hljs-built_in">echo</span> <span class="hljs-number">111</span>; <span class="hljs-keyword">else</span> <span class="hljs-built_in">echo</span> <span class="hljs-number">222</span>; <span class="hljs-keyword">fi</span>
+$ <span class="hljs-keyword">if</span> ! [ <span class="hljs-string">&quot;abc&quot;</span> = <span class="hljs-string">&quot;abc&quot;</span> ]; <span class="hljs-keyword">then</span> <span class="hljs-built_in">echo</span> <span class="hljs-number">111</span>; <span class="hljs-keyword">else</span> <span class="hljs-built_in">echo</span> <span class="hljs-number">222</span>; <span class="hljs-keyword">fi</span>
 <span class="hljs-number">222</span>
 ---------------------------------------------
 
 <span class="hljs-comment"># &#xB2E4;&#xC74C;&#xACFC; &#xAC19;&#xC740; &#xACBD;&#xC6B0;&#xB294; &#xBA85;&#xB839; &#xC704;&#xCE58;&#xAC00; &#xC544;&#xB2C8;&#xBBC0;&#xB85C; logical NOT &#xD0A4;&#xC6CC;&#xB4DC;&#xB85C; &#xC0AC;&#xC6A9;&#xB41C; &#xAC83;&#xC774; &#xC544;&#xB2C8;&#xACE0;</span>
 <span class="hljs-comment"># [, test, find, iptables &#xBA85;&#xB839;&#xC758; &#xC778;&#xC218;&#xC5D0; &#xD574;&#xB2F9;&#xD558;&#xB294; &#xBB38;&#xC790;&#xAC00; &#xB429;&#xB2C8;&#xB2E4;.</span>
 
-$ [ ! <span class="hljs-number">1</span> <span class="hljs-operator">-eq</span> <span class="hljs-number">2</span> ]
+$ [ ! <span class="hljs-number">1</span> <span class="hljs-operator">-eq</span> <span class="hljs-number">2</span> ]           <span class="hljs-comment"># [ 1 -ne 2 ] &#xC640; &#xAC19;&#xC74C;</span>
 
-$ <span class="hljs-built_in">test</span> ! <span class="hljs-operator">-e</span> dir1/foo -o ! <span class="hljs-operator">-e</span> dir1/bar
+$ [ <span class="hljs-string">&quot;abc&quot;</span> != <span class="hljs-string">&quot;abc&quot;</span> ]      <span class="hljs-comment"># != &#xB294; [ &#xBA85;&#xB839;&#xC5D0;&#xC11C; &#xC0AC;&#xC6A9;&#xD558;&#xB294; &#xC5F0;&#xC0B0;&#xC790;</span>
+
+$ <span class="hljs-built_in">test</span> ! <span class="hljs-operator">-e</span> dir1/foo -o ! <span class="hljs-operator">-e</span> dir2/bar    <span class="hljs-comment"># foo &#xB610;&#xB294; bar &#xD30C;&#xC77C;&#xC774; &#xC874;&#xC7AC;&#xD558;&#xC9C0; &#xC54A;&#xC73C;&#xBA74; &#xCC38;</span>
 
 $ find dir1 ! -name <span class="hljs-string">&quot;*.o&quot;</span>
 
