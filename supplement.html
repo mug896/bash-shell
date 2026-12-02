@@ -1496,7 +1496,9 @@ sigprocmask(SIG_UNBLOCK, ~[], NULL) = <span class="hljs-number">0</span>
 [pid <span class="hljs-number">28779</span>] clock_gettime(CLOCK_REALTIME, {<span class="hljs-number">1130322148</span>, <span class="hljs-number">939977000</span>}) = <span class="hljs-number">0</span>
 [pid <span class="hljs-number">28772</span>] &lt;... select resumed&gt; )      = <span class="hljs-number">1</span> (<span class="hljs-keyword">in</span> [<span class="hljs-number">3</span>])
 </code></pre>
-<p>&#xB2E4;&#xC74C;&#xC740; <code>xxd</code> &#xBA85;&#xB839;&#xC744; strace &#xD558;&#xB294; &#xC608; &#xC785;&#xB2C8;&#xB2E4;.</p>
+<p>strace &#xBA85;&#xB839;&#xC740; &#xAE30;&#xBCF8;&#xC801;&#xC73C;&#xB85C; stderr &#xB85C; &#xCD9C;&#xB825;&#xD569;&#xB2C8;&#xB2E4;.
+&#xB9CC;&#xC57D;&#xC5D0; &#xD2B8;&#xB808;&#xC774;&#xC2A4; &#xD558;&#xB294; &#xBA85;&#xB839;&#xC5D0;&#xC11C;&#xB3C4; &#xCD9C;&#xB825;&#xC774; &#xBC1C;&#xC0DD;&#xD558;&#xBA74; &#xBA54;&#xC2DC;&#xC9C0;&#xAC00; &#xC11C;&#xB85C; &#xC11E;&#xC774;&#xAC8C; &#xB429;&#xB2C8;&#xB2E4;.
+&#xB2E4;&#xC74C;&#xC740; <code>xxd</code> &#xBA85;&#xB839;&#xC744; strace &#xD558;&#xB294; &#xC608; &#xC785;&#xB2C8;&#xB2E4;.</p>
 <pre><code class="lang-bash"><span class="hljs-comment"># enter &#xB97C; &#xB204;&#xB978;&#xD6C4;&#xC5D0; &#xB9C8;&#xC6B0;&#xC2A4;&#xB97C; &#xC6C0;&#xC9C1;&#xC785;&#xB2C8;&#xB2E4;.</span>
 $ sudo cat /dev/input/mice | strace <span class="hljs-operator">-f</span> <span class="hljs-operator">-e</span> <span class="hljs-built_in">read</span>,write xxd -g1 -c3
 <span class="hljs-built_in">read</span>(<span class="hljs-number">3</span>, <span class="hljs-string">&quot;\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0&gt;\0\1\0\0\0 \250\2\0\0\0\0\0&quot;</span>..., <span class="hljs-number">832</span>) = <span class="hljs-number">832</span>
@@ -1507,6 +1509,16 @@ write(<span class="hljs-number">1</span>, <span class="hljs-string">&quot;000000
 write(<span class="hljs-number">1</span>, <span class="hljs-string">&quot;00000003: \33[1;31m08\33[0m \33[1;37m0&quot;</span>..., <span class="hljs-number">9000000003</span>: <span class="hljs-number">08</span> <span class="hljs-number">00</span> <span class="hljs-number">01</span>  ...
 ) = <span class="hljs-number">90</span>
 . . .
+. . .
+
+<span class="hljs-comment"># &#xC704;&#xC5D0; &#xCD9C;&#xB825;&#xC744; &#xBCF4;&#xBA74; strace &#xBA54;&#xC2DC;&#xC9C0;&#xC640; xxd &#xBA85;&#xB839;&#xC758; &#xBA54;&#xC2DC;&#xC9C0;&#xAC00; &#xC11C;&#xB85C; &#xC11E;&#xC5EC;&#xC11C; &#xCD9C;&#xB825;&#xB429;&#xB2C8;&#xB2E4;.</span>
+<span class="hljs-comment"># &#xBA54;&#xC2DC;&#xC9C0;&#xB97C; &#xBD84;&#xB9AC;&#xD558;&#xACE0; &#xC2F6;&#xC73C;&#xBA74; &#xB2E4;&#xC74C;&#xACFC; &#xAC19;&#xC740; &#xBC29;&#xBC95;&#xC744; &#xC0AC;&#xC6A9;&#xD560; &#xC218; &#xC788;&#xC2B5;&#xB2C8;&#xB2E4;.</span>
+
+<span class="hljs-comment"># &#xD130;&#xBBF8;&#xB110;&#xC744; &#xD558;&#xB098; &#xB354; &#xC5F4;&#xC5B4;&#xC11C; &#xBCF4;&#xB0B4;&#xB294; &#xBC29;&#xBC95;</span>
+$ sudo cat /dev/input/mice | strace -o /dev/pts/<span class="hljs-number">4</span> <span class="hljs-operator">-f</span> <span class="hljs-operator">-e</span> <span class="hljs-built_in">read</span>,write xxd -g1 -c3
+
+<span class="hljs-comment"># &#xB2E4;&#xC74C;&#xC758; &#xACBD;&#xC6B0;&#xB294; xxd &#xBA85;&#xB839;&#xC758; stdout &#xBA54;&#xC2DC;&#xC9C0;&#xAC00; /dev/pts/4 &#xD130;&#xBBF8;&#xB110;&#xB85C; &#xAC11;&#xB2C8;&#xB2E4;.</span>
+$ sudo cat /dev/input/mice | strace <span class="hljs-operator">-f</span> <span class="hljs-operator">-e</span> <span class="hljs-built_in">read</span>,write xxd -g1 -c3 &gt; /dev/pts/<span class="hljs-number">4</span>
 </code></pre>
 <p><a name="subshell"></a></p>
 <h3 id="subshell">Subshell</h3>
