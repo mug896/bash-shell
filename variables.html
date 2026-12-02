@@ -1574,11 +1574,11 @@ $ <span class="hljs-built_in">echo</span> -n <span class="hljs-string">&quot;<sp
 --------------------------------
 
 <span class="hljs-comment"># enter &#xD6C4;&#xC5D0; &#xB9C8;&#xC6B0;&#xC2A4;&#xB97C; &#xC6C0;&#xC9C1;&#xC774;&#xBA74; NUL &#xBB38;&#xC790;&#xAC12;(00) &#xC774; pipe &#xB97C; &#xD1B5;&#xD574; &#xC804;&#xB2EC;&#xB418;&#xB294; &#xAC83;&#xC744; &#xBCFC; &#xC218; &#xC788;&#xC2B5;&#xB2C8;&#xB2E4;.</span>
-$ sudo cat /dev/input/mice | od -tx1
-<span class="hljs-number">0000000</span> <span class="hljs-number">18</span> fe <span class="hljs-number">09</span> <span class="hljs-number">18</span> fd <span class="hljs-number">07</span> <span class="hljs-number">18</span> <span class="hljs-built_in">fc</span> <span class="hljs-number">09</span> <span class="hljs-number">18</span> fe <span class="hljs-number">08</span> <span class="hljs-number">18</span> fe <span class="hljs-number">06</span> <span class="hljs-number">18</span>
-<span class="hljs-number">0000020</span> ff <span class="hljs-number">05</span> <span class="hljs-number">18</span> ff <span class="hljs-number">04</span> <span class="hljs-number">08</span> <span class="hljs-number">00</span> <span class="hljs-number">03</span> <span class="hljs-number">08</span> <span class="hljs-number">00</span> <span class="hljs-number">03</span> <span class="hljs-number">08</span> <span class="hljs-number">00</span> <span class="hljs-number">02</span> <span class="hljs-number">08</span> <span class="hljs-number">00</span>
-<span class="hljs-number">0000040</span> <span class="hljs-number">02</span> <span class="hljs-number">08</span> <span class="hljs-number">01</span> <span class="hljs-number">01</span> <span class="hljs-number">08</span> <span class="hljs-number">01</span> <span class="hljs-number">01</span> <span class="hljs-number">08</span> <span class="hljs-number">01</span> <span class="hljs-number">01</span> <span class="hljs-number">08</span> <span class="hljs-number">01</span> <span class="hljs-number">00</span> <span class="hljs-number">08</span> <span class="hljs-number">01</span> <span class="hljs-number">00</span>
-<span class="hljs-number">0000060</span> <span class="hljs-number">28</span> <span class="hljs-number">01</span> ff <span class="hljs-number">28</span> <span class="hljs-number">01</span> ff <span class="hljs-number">28</span> <span class="hljs-number">00</span> fe <span class="hljs-number">28</span> <span class="hljs-number">00</span> ff <span class="hljs-number">28</span> <span class="hljs-number">00</span> fe <span class="hljs-number">28</span>
+$ sudo cat /dev/input/mice | xxd -g1 -c3
+<span class="hljs-number">00000000</span>: <span class="hljs-number">28</span> <span class="hljs-number">00</span> ff  (..
+<span class="hljs-number">00000003</span>: <span class="hljs-number">28</span> <span class="hljs-number">00</span> ff  (..
+<span class="hljs-number">00000006</span>: <span class="hljs-number">28</span> <span class="hljs-number">00</span> ff  (..
+<span class="hljs-number">00000009</span>: <span class="hljs-number">38</span> ff ff  <span class="hljs-number">8</span>..
 ....
 </code></pre>
 <blockquote>
