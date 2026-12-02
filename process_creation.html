@@ -1404,30 +1404,16 @@ exec &#xC744; &#xD65C;&#xC6A9;&#xD558;&#xB294; &#xAC83;&#xC744; &#xBCFC; &#xC218
 <pre><code class="lang-bash"><span class="hljs-comment"># export &#xD55C; &#xD658;&#xACBD;&#xBCC0;&#xC218;&#xB97C; man &quot;$@&quot; &#xBA85;&#xB839;&#xC5D0;&#xB9CC; &#xC801;&#xC6A9;&#xD558;&#xAE30; &#xC704;&#xD574;</span>
 <span class="hljs-comment"># &#xD568;&#xC218;&#xB97C; &#xC815;&#xC758;&#xD560;&#xB54C; { ;} &#xB300;&#xC2E0;&#xC5D0; ( ) subshell &#xC744; &#xC0AC;&#xC6A9;</span>
 <span class="hljs-keyword">function</span> man() (
-
-    <span class="hljs-built_in">export</span> LESS_TERMCAP_md=$<span class="hljs-string">&apos;\e[01;1;34;40m&apos;</span>   <span class="hljs-comment"># begin bold</span>
-    <span class="hljs-built_in">export</span> LESS_TERMCAP_us=$<span class="hljs-string">&apos;\e[04;4;35;40m&apos;</span>   <span class="hljs-comment"># begin underline</span>
-    <span class="hljs-built_in">export</span> LESS_TERMCAP_ue=$<span class="hljs-string">&apos;\e[0m&apos;</span>            <span class="hljs-comment"># end underline</span>
-    <span class="hljs-built_in">export</span> LESS_TERMCAP_mb=$<span class="hljs-string">&apos;\e[0m&apos;</span>            <span class="hljs-comment"># begin blinking</span>
-    <span class="hljs-comment"># export LESS_TERMCAP_so=$&apos;\e[0m&apos;            # begin standout-mode - info box</span>
-    <span class="hljs-built_in">export</span> LESS_TERMCAP_se=$<span class="hljs-string">&apos;\e[0m&apos;</span>            <span class="hljs-comment"># end standout-mode</span>
-    <span class="hljs-built_in">export</span> LESS_TERMCAP_me=$<span class="hljs-string">&apos;\e[0m&apos;</span>            <span class="hljs-comment"># end mode</span>
-
+    <span class="hljs-built_in">export</span> MANROFFOPT=<span class="hljs-string">&quot;-c&quot;</span>
+    <span class="hljs-built_in">export</span> LESS_TERMCAP_mb=$<span class="hljs-string">&apos;\e[01;31m&apos;</span>  <span class="hljs-comment"># &#xAE5C;&#xBE61;&#xC784; &#xC2DC;&#xC791;: &#xBE68;&#xAC15;</span>
+    <span class="hljs-built_in">export</span> LESS_TERMCAP_md=$<span class="hljs-string">&apos;\e[01;31m&apos;</span>  <span class="hljs-comment"># &#xAD75;&#xC740; &#xAE00;&#xC528;: &#xBE68;&#xAC15;</span>
+    <span class="hljs-built_in">export</span> LESS_TERMCAP_me=$<span class="hljs-string">&apos;\e[0m&apos;</span>      <span class="hljs-comment"># &#xAD75;&#xC740; &#xAE00;&#xC528; &#xB05D;</span>
+    <span class="hljs-built_in">export</span> LESS_TERMCAP_so=$<span class="hljs-string">&apos;\e[01;44;33m&apos;</span> <span class="hljs-comment"># &#xAC80;&#xC0C9; &#xD558;&#xC774;&#xB77C;&#xC774;&#xD2B8;: &#xB178;&#xB791; &#xBC30;&#xACBD;</span>
+    <span class="hljs-built_in">export</span> LESS_TERMCAP_se=$<span class="hljs-string">&apos;\e[0m&apos;</span>      <span class="hljs-comment"># &#xAC80;&#xC0C9; &#xD558;&#xC774;&#xB77C;&#xC774;&#xD2B8; &#xB05D;</span>
+    <span class="hljs-built_in">export</span> LESS_TERMCAP_us=$<span class="hljs-string">&apos;\e[01;32m&apos;</span>  <span class="hljs-comment"># &#xBC11;&#xC904;: &#xCD08;&#xB85D;</span>
+    <span class="hljs-built_in">export</span> LESS_TERMCAP_ue=$<span class="hljs-string">&apos;\e[0m&apos;</span>      <span class="hljs-comment"># &#xBC11;&#xC904; &#xB05D;</span>
     <span class="hljs-built_in">command</span> man <span class="hljs-string">&quot;<span class="hljs-variable">$@</span>&quot;</span>     <span class="hljs-comment"># &#xB9C8;&#xC9C0;&#xB9C9; &#xBA85;&#xB839;&#xC740; subshell optimization &#xC5D0;&#xC758;&#xD574; &#xB610; fork &#xB418;&#xC9C0; &#xC54A;&#xB294;&#xB2E4;.</span>
 )
-</code></pre>
-<p>&#xB9CC;&#xC57D;&#xC5D0; &#xB2E4;&#xC74C;&#xACFC; &#xAC19;&#xC774; man &#xBA85;&#xB839;&#xACFC; &#xB3D9;&#xC77C;&#xD55C; &#xC774;&#xB984;&#xC758; &#xC2A4;&#xD06C;&#xB9BD;&#xD2B8; &#xD30C;&#xC77C;&#xB85C; &#xC791;&#xC131;&#xD55C;&#xB2E4;&#xACE0; &#xD558;&#xBA74; &#xC774; &#xACBD;&#xC6B0;&#xC5D0;&#xB294;
-&#xC774;&#xBBF8; &#xC2A4;&#xD06C;&#xB9BD;&#xD2B8; &#xD504;&#xB85C;&#xC138;&#xC2A4;&#xAC00; &#xC2E4;&#xD589; &#xC911;&#xC5D0; &#xC788;&#xACE0; <code>/usr/bin/man</code> &#xBA85;&#xB839; &#xC774;&#xD6C4;&#xC5D0;&#xB294; &#xB354; &#xC774;&#xC0C1; &#xC2E4;&#xD589;&#xD560; &#xBA85;&#xB839;&#xC774; &#xC5C6;&#xC73C;&#xBBC0;&#xB85C;
-&#xD604;&#xC7AC; &#xC2A4;&#xD06C;&#xB9BD;&#xD2B8; &#xD504;&#xB85C;&#xC138;&#xC2A4;&#xB97C; &#xC774;&#xC6A9;&#xD574; exec &#xC73C;&#xB85C; &#xC2E4;&#xD589;&#xD558;&#xB294;&#xAC8C; &#xD6A8;&#xC728;&#xC801;&#xC774;&#xACA0;&#xC8E0;</p>
-<pre><code class="lang-bash">$ cat ~/bin/man
-<span class="hljs-shebang">#!/bin/bash
-</span>
-<span class="hljs-built_in">export</span> LESS_TERMCAP_md=$<span class="hljs-string">&apos;\e[01;38;5;74m&apos;</span>
-<span class="hljs-built_in">export</span> LESS_TERMCAP_us=$<span class="hljs-string">&apos;\e[04;38;5;146m&apos;</span>
-. . .
-
-<span class="hljs-comment"># /usr/bin/man &quot;$@&quot;        &lt;--- &#xC2E4;&#xD589;&#xC744; &#xC704;&#xD574; &#xB610; &#xD504;&#xB85C;&#xC138;&#xC2A4;&#xB97C; &#xC0DD;&#xC131;&#xD560; &#xD544;&#xC694;&#xAC00; &#xC5C6;&#xB2E4;</span>
-<span class="hljs-built_in">exec</span> /usr/bin/man <span class="hljs-string">&quot;<span class="hljs-variable">$@</span>&quot;</span>     &lt;--- &#xD604;&#xC7AC; &#xC2A4;&#xD06C;&#xB9BD;&#xD2B8; &#xD504;&#xB85C;&#xC138;&#xC2A4;&#xB97C; &#xC774;&#xC6A9;&#xD574; &#xC2E4;&#xD589;
 </code></pre>
 <h4 id="subshell-&#xACFC;-child-process-&#xAD6C;&#xBD84;">subshell &#xACFC; child process &#xAD6C;&#xBD84;</h4>
 <p>subshell &#xB3C4; parent &#xD504;&#xB85C;&#xC138;&#xC2A4;&#xC5D0;&#xC11C; &#xC0DD;&#xC131;&#xB41C; &#xC790;&#xC2E0;&#xC758; PID &#xB97C; &#xAC16;&#xB294; child process &#xC785;&#xB2C8;&#xB2E4;.
