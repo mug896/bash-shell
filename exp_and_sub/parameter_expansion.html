@@ -1896,6 +1896,15 @@ $ AA=<span class="hljs-string">&quot;   #include    #  include   &lt;stdio.h&gt;
 $ <span class="hljs-built_in">echo</span> x<span class="hljs-variable">${AA//*( )#*( )include*( )/}</span>x
 x&lt;stdio.h&gt;x
 </code></pre>
+<p>newline &#xBB38;&#xC790;&#xB294; <code>$&apos;\n&apos;</code> &#xC744; &#xC0AC;&#xC6A9;&#xD558;&#xBA74; &#xB429;&#xB2C8;&#xB2E4;.</p>
+<pre><code class="lang-bash">$ AA=$( <span class="hljs-built_in">echo</span> <span class="hljs-operator">-e</span> <span class="hljs-string">&quot;111\n222\n333&quot;</span> )
+$ <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$AA</span>&quot;</span>
+<span class="hljs-number">111</span>
+<span class="hljs-number">222</span>
+<span class="hljs-number">333</span>
+$ <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">${AA//$&apos;\n&apos;/\\n}</span>&quot;</span>
+<span class="hljs-number">111</span>\n222\n333
+</code></pre>
 <h3 id="case-modification">Case modification</h3>
 <blockquote>
 <p>${PARAMETER^}  : &#xCCAB; &#xBB38;&#xC790;&#xB97C; &#xB300;&#xBB38;&#xC790;&#xB85C; &#xBCC0;&#xACBD;&#xD569;&#xB2C8;&#xB2E4;.<br>${PARAMETER^^} : &#xBAA8;&#xB4E0; &#xBB38;&#xC790;&#xB97C; &#xB300;&#xBB38;&#xC790;&#xB85C; &#xBCC0;&#xACBD;&#xD569;&#xB2C8;&#xB2E4;.<br>${PARAMETER,}  : &#xCCAB; &#xBB38;&#xC790;&#xB97C; &#xC18C;&#xBB38;&#xC790;&#xB85C; &#xBCC0;&#xACBD;&#xD569;&#xB2C8;&#xB2E4;.<br>${PARAMETER,,} : &#xBAA8;&#xB4E0; &#xBB38;&#xC790;&#xB97C; &#xC18C;&#xBB38;&#xC790;&#xB85C; &#xBCC0;&#xACBD;&#xD569;&#xB2C8;&#xB2E4;.<br>${PARAMETER~}  : &#xCCAB; &#xBB38;&#xC790;&#xB97C; &#xBC18;&#xC804;&#xD569;&#xB2C8;&#xB2E4;.<br>${PARAMETER~~} : &#xBAA8;&#xB4E0; &#xBB38;&#xC790;&#xB97C; &#xBC18;&#xC804;&#xD569;&#xB2C8;&#xB2E4;.</p>
