@@ -1742,6 +1742,28 @@ $ ./a.out
     <span class="hljs-built_in">std</span>::<span class="hljs-built_in">cout</span> &lt;&lt; <span class="hljs-string">&quot;min = &quot;</span> &lt;&lt; min_val &lt;&lt; <span class="hljs-string">&apos;\n&apos;</span>;
     <span class="hljs-built_in">std</span>::<span class="hljs-built_in">cout</span> &lt;&lt; <span class="hljs-string">&quot;max = &quot;</span> &lt;&lt; max_val &lt;&lt; <span class="hljs-string">&apos;\n&apos;</span>;
 }
+---------------------------------------------
+
+<span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;numeric&gt;</span></span>
+<span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;initializer_list&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-keyword">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">std</span>::initializer_list&lt;<span class="hljs-keyword">double</span>&gt; values = {
+        <span class="hljs-number">4u</span>, -<span class="hljs-number">3</span>, <span class="hljs-number">1.8</span>, <span class="hljs-number">3.14f</span>, <span class="hljs-number">1.1</span>, <span class="hljs-number">9</span>
+    };
+    <span class="hljs-keyword">double</span> sum = <span class="hljs-built_in">std</span>::accumulate(values.begin(), values.end(), <span class="hljs-number">0.0</span>);
+    <span class="hljs-keyword">double</span> avg = sum / values.size();
+    <span class="hljs-keyword">double</span> min = *<span class="hljs-built_in">std</span>::min_element(values.begin(), values.end());
+    <span class="hljs-keyword">double</span> max = *<span class="hljs-built_in">std</span>::max_element(values.begin(), values.end());
+
+    <span class="hljs-built_in">std</span>::<span class="hljs-built_in">cout</span> &lt;&lt; <span class="hljs-string">&quot;sum = &quot;</span> &lt;&lt; sum &lt;&lt; <span class="hljs-string">&apos;\n&apos;</span>;
+    <span class="hljs-built_in">std</span>::<span class="hljs-built_in">cout</span> &lt;&lt; <span class="hljs-string">&quot;avg = &quot;</span> &lt;&lt; avg &lt;&lt; <span class="hljs-string">&apos;\n&apos;</span>;
+    <span class="hljs-built_in">std</span>::<span class="hljs-built_in">cout</span> &lt;&lt; <span class="hljs-string">&quot;min = &quot;</span> &lt;&lt; min &lt;&lt; <span class="hljs-string">&apos;\n&apos;</span>;
+    <span class="hljs-built_in">std</span>::<span class="hljs-built_in">cout</span> &lt;&lt; <span class="hljs-string">&quot;max = &quot;</span> &lt;&lt; max &lt;&lt; <span class="hljs-string">&apos;\n&apos;</span>;
+}
 </code></pre>
 
                     

@@ -1792,7 +1792,7 @@ std::ostream&amp; operator &lt;&lt; (std::ostream&amp; os, const T(&amp;array)[N
 
 template&lt;typename T&gt;
 requires array_c&lt;T&gt; || vector_c&lt;T&gt; || deque_c&lt;T&gt; || list_c&lt;T&gt; || forward_list_c&lt;T&gt; ||
-         span_c&lt;T&gt; || set_c&lt;T&gt; || unordered_set_c&lt;T&gt; || unordered_multiset_c&lt;T&gt;  || multiset_c&lt;T&gt;
+         span_c&lt;T&gt;
 std::ostream&amp; operator &lt;&lt; (std::ostream&amp; os, T&amp;&amp; container) 
 {
     if (container.empty())                 // array_c, vector_c, deque_c, list_c ...
@@ -1808,11 +1808,27 @@ std::ostream&amp; operator &lt;&lt; (std::ostream&amp; os, T&amp;&amp; container
 }
 
 template&lt;typename T&gt;
+requires set_c&lt;T&gt; || unordered_set_c&lt;T&gt; || unordered_multiset_c&lt;T&gt;  || multiset_c&lt;T&gt;
+std::ostream&amp; operator &lt;&lt; (std::ostream&amp; os, T&amp;&amp; container) 
+{
+    if (container.empty())
+        os &lt;&lt; &quot;{ }&quot;;
+    else {
+        auto begin = container.begin();
+        auto end = container.end();
+        os &lt;&lt; &quot;{&quot;;
+        for (auto it = begin; it != end; )
+            os &lt;&lt; *it &lt;&lt; ( ++it != end ? &quot;, &quot; : &quot;}&quot; );
+    }
+    return os;
+}
+
+template&lt;typename T&gt;
 requires pair_c&lt;T&gt; || map_c&lt;T&gt; || unordered_map_c&lt;T&gt; || unordered_multimap_c&lt;T&gt; || multimap_c&lt;T&gt;
 std::ostream&amp; operator &lt;&lt; (std::ostream&amp; os, T&amp;&amp; container) 
 {
     if constexpr (pair_c&lt;T&gt;)
-        os &lt;&lt; &quot;(\&quot;&quot; &lt;&lt; container.first &lt;&lt; &quot;\&quot; : &quot; &lt;&lt; container.second &lt;&lt; &apos;)&apos;;
+        os &lt;&lt; &quot;(&quot; &lt;&lt; container.first &lt;&lt; &quot; : &quot; &lt;&lt; container.second &lt;&lt; &apos;)&apos;;
     else {
         if (container.empty())                  // pair_c, map_c, unordered_map_c ...
             os &lt;&lt; &quot;{ }&quot;;                        // &#xCEE8;&#xC149;&#xD2B8;&#xB97C; &#xB9CC;&#xC871;&#xD560; &#xACBD;&#xC6B0; &#xB2E4;&#xC74C; &#xCF54;&#xB4DC;&#xB97C;
@@ -1821,7 +1837,7 @@ std::ostream&amp; operator &lt;&lt; (std::ostream&amp; os, T&amp;&amp; container
             auto end = container.cend();
             os &lt;&lt; &apos;{&apos;;
             for (auto it = begin; it != end; )
-                os &lt;&lt; &apos;&quot;&apos; &lt;&lt; it-&gt;first &lt;&lt; &quot;\&quot; : &quot; &lt;&lt; it-&gt;second
+                os &lt;&lt; it-&gt;first &lt;&lt; &quot; : &quot; &lt;&lt; it-&gt;second
                    &lt;&lt; ( ++it != end ? &quot;, &quot; : &quot;}&quot; );
         }
     }
@@ -1912,9 +1928,9 @@ std::deque      [77, 88, 99]
 std::list       [77, 88, 99]
 std::span       [11, 22, 33]
 std::tuple      (hello, 3.14, [11, 22, 33], [44, 55, 66], [77, 88, 99])
-std::pair       (&quot;foo&quot; : 100)
-std::map        {&quot;bar&quot; : 200, &quot;foo&quot; : 100, &quot;zoo&quot; : 300}
-std::set        [bar, foo, zoo]
+std::pair       (foo : 100)
+std::map        {bar : 200, foo : 100, zoo : 300}
+std::set        {bar, foo, zoo}
 </code></pre>
 <p><code>c++23</code> &#xBD80;&#xD130;&#xB294; <code>std::println</code> &#xD568;&#xC218;&#xB97C; &#xC774;&#xC6A9;&#xD574; &#xAC04;&#xB2E8;&#xD788; &#xCD9C;&#xB825;&#xD560; &#xC218; &#xC788;&#xC2B5;&#xB2C8;&#xB2E4;.</p>
 <pre><code class="lang-cpp">    <span class="hljs-built_in">std</span>::println(<span class="hljs-string">&quot;{}&quot;</span>, tuple);
