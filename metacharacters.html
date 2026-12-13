@@ -1812,7 +1812,7 @@ requires pair_c&lt;T&gt; || map_c&lt;T&gt; || unordered_map_c&lt;T&gt; || unorde
 std::ostream&amp; operator &lt;&lt; (std::ostream&amp; os, T&amp;&amp; container) 
 {
     if constexpr (pair_c&lt;T&gt;)
-        os &lt;&lt; &apos;{&apos; &lt;&lt; container.first &lt;&lt; &quot; : &quot; &lt;&lt; container.second &lt;&lt; &apos;}&apos;;
+        os &lt;&lt; &quot;(\&quot;&quot; &lt;&lt; container.first &lt;&lt; &quot;\&quot; : &quot; &lt;&lt; container.second &lt;&lt; &apos;)&apos;;
     else {
         if (container.empty())                  // pair_c, map_c, unordered_map_c ...
             os &lt;&lt; &quot;{ }&quot;;                        // &#xCEE8;&#xC149;&#xD2B8;&#xB97C; &#xB9CC;&#xC871;&#xD560; &#xACBD;&#xC6B0; &#xB2E4;&#xC74C; &#xCF54;&#xB4DC;&#xB97C;
@@ -1821,7 +1821,7 @@ std::ostream&amp; operator &lt;&lt; (std::ostream&amp; os, T&amp;&amp; container
             auto end = container.cend();
             os &lt;&lt; &apos;{&apos;;
             for (auto it = begin; it != end; )
-                os &lt;&lt; &apos;{&apos; &lt;&lt; it-&gt;first &lt;&lt; &quot; : &quot; &lt;&lt; it-&gt;second &lt;&lt; &apos;}&apos;
+                os &lt;&lt; &apos;&quot;&apos; &lt;&lt; it-&gt;first &lt;&lt; &quot;\&quot; : &quot; &lt;&lt; it-&gt;second
                    &lt;&lt; ( ++it != end ? &quot;, &quot; : &quot;}&quot; );
         }
     }
@@ -1834,9 +1834,9 @@ std::ostream&amp; operator &lt;&lt; (std::ostream&amp; os, T&amp;&amp; container
     std::apply(
         [&amp;os](auto&amp;&amp;... elements) {
             std::size_t n{}, size = std::tuple_size_v&lt;std::remove_cvref_t&lt;T&gt;&gt;;
-            os &lt;&lt; &apos;[&apos;;
+            os &lt;&lt; &apos;(&apos;;
             ((os &lt;&lt; elements &lt;&lt; (++n != size ? &quot;, &quot; : &quot;&quot;)), ...);   // fold expression
-            os &lt;&lt; &apos;]&apos;;
+            os &lt;&lt; &apos;)&apos;;
         },
         std::forward&lt;T&gt;(container));
     return os;
@@ -1901,7 +1901,6 @@ int main()
     std::cout &lt;&lt; &quot;std::map\t&quot; &lt;&lt; map &lt;&lt; &apos;\n&apos;;
     std::cout &lt;&lt; &quot;std::set\t&quot; &lt;&lt; set &lt;&lt; &apos;\n&apos;;
 }
-
 -----------------------------------------------
 
 $ g++ -std=c++20 test.cpp 
@@ -1912,10 +1911,13 @@ std::vector     [44, 55, 66]
 std::deque      [77, 88, 99]
 std::list       [77, 88, 99]
 std::span       [11, 22, 33]
-std::tuple      [hello, 3.14, [11, 22, 33], [44, 55, 66], [77, 88, 99]]
-std::pair       {foo : 100}
-std::map        {{bar : 200}, {foo : 100}, {zoo : 300}}
+std::tuple      (hello, 3.14, [11, 22, 33], [44, 55, 66], [77, 88, 99])
+std::pair       (&quot;foo&quot; : 100)
+std::map        {&quot;bar&quot; : 200, &quot;foo&quot; : 100, &quot;zoo&quot; : 300}
 std::set        [bar, foo, zoo]
+</code></pre>
+<p><code>c++23</code> &#xBD80;&#xD130;&#xB294; <code>std::println</code> &#xD568;&#xC218;&#xB97C; &#xC774;&#xC6A9;&#xD574; &#xAC04;&#xB2E8;&#xD788; &#xCD9C;&#xB825;&#xD560; &#xC218; &#xC788;&#xC2B5;&#xB2C8;&#xB2E4;.</p>
+<pre><code class="lang-cpp">    <span class="hljs-built_in">std</span>::println(<span class="hljs-string">&quot;{}&quot;</span>, tuple);
 </code></pre>
 <blockquote>
 <p>C++ &#xD15C;&#xD50C;&#xB9BF; &#xBA54;&#xD0C0;&#xD504;&#xB85C;&#xADF8;&#xB798;&#xBC0D; &#xAC15;&#xC88C;<br><a href="https://youtu.be/tiAVWcjIF6o" target="_blank">https://youtu.be/tiAVWcjIF6o</a><br><a href="https://www.youtube.com/user/siliners/videos" target="_blank">https://www.youtube.com/user/siliners/videos</a><br><a href="https://www.youtube.com/channel/UCgSmRttyuBvl_ng9QxjX0wQ/videos" target="_blank">https://www.youtube.com/channel/UCgSmRttyuBvl_ng9QxjX0wQ/videos</a>  </p>
