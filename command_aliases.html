@@ -1711,6 +1711,43 @@ $ g++ -<span class="hljs-built_in">std</span>=c++<span class="hljs-number">20</s
 $ ./a.out 
 -<span class="hljs-number">3</span>
 </code></pre>
+<p>&#xB2E4;&#xC74C;&#xACFC; &#xAC19;&#xC774; initializer_list &#xC758; &#xC6D0;&#xC18C;&#xB4E4;&#xC744; double &#xB85C; &#xBCC0;&#xD658;&#xD574; &#xC0AC;&#xC6A9;&#xD574;&#xB3C4; &#xB429;&#xB2C8;&#xB2E4;.</p>
+<pre><code class="lang-cpp"><span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;numeric&gt;</span></span>
+<span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;initializer_list&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-keyword">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">double</span> sum = <span class="hljs-number">0</span>;
+
+    <span class="hljs-built_in">std</span>::initializer_list&lt;<span class="hljs-keyword">double</span>&gt; values = {
+        <span class="hljs-number">4u</span>, -<span class="hljs-number">3</span>, <span class="hljs-number">1.8</span>, <span class="hljs-number">3.14f</span>, <span class="hljs-number">1.1</span>, <span class="hljs-number">9</span>
+    };
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">double</span> x : values )
+        sum += x;
+
+    <span class="hljs-built_in">std</span>::<span class="hljs-built_in">cout</span> &lt;&lt; <span class="hljs-string">&quot;sum = &quot;</span> &lt;&lt; sum &lt;&lt; <span class="hljs-string">&apos;\n&apos;</span>;
+}
+---------------------------------------------
+
+<span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-keyword">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">double</span> min_val = <span class="hljs-built_in">std</span>::min&lt;<span class="hljs-keyword">double</span>&gt;({
+        <span class="hljs-number">4u</span>, -<span class="hljs-number">3</span>, <span class="hljs-number">1.8</span>, <span class="hljs-number">3.14f</span>, <span class="hljs-number">1.1</span>, <span class="hljs-number">9</span>
+    });
+
+    <span class="hljs-keyword">double</span> max_val = <span class="hljs-built_in">std</span>::max&lt;<span class="hljs-keyword">double</span>&gt;({
+        <span class="hljs-number">4u</span>, -<span class="hljs-number">3</span>, <span class="hljs-number">1.8</span>, <span class="hljs-number">3.14f</span>, <span class="hljs-number">1.1</span>, <span class="hljs-number">9</span>
+    });
+
+    <span class="hljs-built_in">std</span>::<span class="hljs-built_in">cout</span> &lt;&lt; <span class="hljs-string">&quot;min = &quot;</span> &lt;&lt; min_val &lt;&lt; <span class="hljs-string">&apos;\n&apos;</span>;
+    <span class="hljs-built_in">std</span>::<span class="hljs-built_in">cout</span> &lt;&lt; <span class="hljs-string">&quot;max = &quot;</span> &lt;&lt; max_val &lt;&lt; <span class="hljs-string">&apos;\n&apos;</span>;
+}
+</code></pre>
 
                     
                     </section>
