@@ -1758,11 +1758,14 @@ $ ./a.out
     <span class="hljs-keyword">double</span> avg = sum / values.size();
     <span class="hljs-keyword">double</span> min = *<span class="hljs-built_in">std</span>::min_element(values.begin(), values.end());
     <span class="hljs-keyword">double</span> max = *<span class="hljs-built_in">std</span>::max_element(values.begin(), values.end());
+    <span class="hljs-keyword">auto</span> [min2, max2] = <span class="hljs-built_in">std</span>::minmax_element( values.begin(), values.end());
 
     <span class="hljs-built_in">std</span>::<span class="hljs-built_in">cout</span> &lt;&lt; <span class="hljs-string">&quot;sum = &quot;</span> &lt;&lt; sum &lt;&lt; <span class="hljs-string">&apos;\n&apos;</span>;
     <span class="hljs-built_in">std</span>::<span class="hljs-built_in">cout</span> &lt;&lt; <span class="hljs-string">&quot;avg = &quot;</span> &lt;&lt; avg &lt;&lt; <span class="hljs-string">&apos;\n&apos;</span>;
     <span class="hljs-built_in">std</span>::<span class="hljs-built_in">cout</span> &lt;&lt; <span class="hljs-string">&quot;min = &quot;</span> &lt;&lt; min &lt;&lt; <span class="hljs-string">&apos;\n&apos;</span>;
     <span class="hljs-built_in">std</span>::<span class="hljs-built_in">cout</span> &lt;&lt; <span class="hljs-string">&quot;max = &quot;</span> &lt;&lt; max &lt;&lt; <span class="hljs-string">&apos;\n&apos;</span>;
+    <span class="hljs-built_in">std</span>::<span class="hljs-built_in">cout</span> &lt;&lt; <span class="hljs-string">&quot;min2 = &quot;</span> &lt;&lt; *min2 &lt;&lt; <span class="hljs-string">&apos;\n&apos;</span>;
+    <span class="hljs-built_in">std</span>::<span class="hljs-built_in">cout</span> &lt;&lt; <span class="hljs-string">&quot;max2 = &quot;</span> &lt;&lt; *max2 &lt;&lt; <span class="hljs-string">&apos;\n&apos;</span>;
 }
 </code></pre>
 
