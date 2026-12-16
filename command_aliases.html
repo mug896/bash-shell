@@ -1419,8 +1419,8 @@ $ args2.sh
 
 
 <p><a name="scripts.vim"></a></p>
-<pre><code class="lang-bash"><span class="hljs-built_in">alias</span> gcc=<span class="hljs-string">&apos;gcc -std=c23 -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer&apos;</span>
-<span class="hljs-built_in">alias</span> g++=<span class="hljs-string">&apos;g++ -std=c++23 -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer&apos;</span>
+<pre><code class="lang-bash"><span class="hljs-built_in">alias</span> gcc=<span class="hljs-string">&apos;gcc -std=gnu23 -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer&apos;</span>
+<span class="hljs-built_in">alias</span> g++=<span class="hljs-string">&apos;g++ -std=gnu++23 -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer&apos;</span>
 <span class="hljs-built_in">alias</span> gccx=<span class="hljs-string">&apos;( fc=`mktemp -p /dev/shm --suffix .c` fo=${fc%.*} &amp;&amp; trap &quot;rm -f $fc $fo&quot; 0 &amp;&amp; cat &gt; $fc &lt;&lt;\@ &amp;&amp; gcc -g $fc -o $fo &amp;&amp; $fo )&apos;</span>
 <span class="hljs-built_in">alias</span> gcco=<span class="hljs-string">&apos;( fc=`mktemp -p /dev/shm --suffix .c` fo=${fc%.*}.o &amp;&amp; trap &quot;rm -f $fc $fo&quot; 0 &amp;&amp; cat &gt; $fc &lt;&lt;\@ &amp;&amp; gcc -g -c $fc -o $fo &amp;&amp; objdump -S $fo | less )&apos;</span>
 <span class="hljs-built_in">alias</span> g++x=<span class="hljs-string">&apos;( fc=`mktemp -p /dev/shm --suffix .cpp` fo=${fc%.*} &amp;&amp; trap &quot;rm -f $fc $fo&quot; 0 &amp;&amp; cat &gt; $fc &lt;&lt;\@ &amp;&amp; g++ -g $fc -o $fo &amp;&amp; $fo )&apos;</span>
