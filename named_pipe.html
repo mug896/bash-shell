@@ -2084,124 +2084,219 @@ lrwx------ <span class="hljs-number">1</span> mug896 mug896 <span class="hljs-nu
 
 <span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
 <span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
-<span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
+<span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;errno.h&gt;</span></span>
+<span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;signal.h&gt;</span></span>
+<span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/epoll.h&gt;</span></span>
 <span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/socket.h&gt;</span></span>
 <span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/un.h&gt;</span></span>
-<span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;pthread.h&gt;</span></span>
-<span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/epoll.h&gt;</span></span>
+<span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
 
-<span class="hljs-preprocessor">#<span class="hljs-keyword">define</span> MAX_CONN <span class="hljs-number">100</span></span>
-<span class="hljs-keyword">int</span> clist[MAX_CONN] = {<span class="hljs-number">0</span>};
-<span class="hljs-keyword">int</span> CUR_MAX = <span class="hljs-number">0</span>;
-<span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">error_exit</span><span class="hljs-params">(<span class="hljs-keyword">char</span> *msg)</span> </span>{ perror(msg); <span class="hljs-built_in">exit</span>(<span class="hljs-number">1</span>); }
+<span class="hljs-preprocessor">#<span class="hljs-keyword">define</span> SOCK_PATH   <span class="hljs-string">&quot;server.sock&quot;</span></span>
+<span class="hljs-preprocessor">#<span class="hljs-keyword">define</span> MSG_SIZE    <span class="hljs-number">1024</span>    <span class="hljs-comment">/* &#xD074;&#xB77C;&#xC774;&#xC5B8;&#xD2B8;&#xAC00; &#xBCF4;&#xB0B4;&#xB294; &#xCD5C;&#xB300; &#xD06C;&#xAE30; */</span></span>
+<span class="hljs-preprocessor">#<span class="hljs-keyword">define</span> PREFIX_SIZE <span class="hljs-number">32</span>      <span class="hljs-comment">/* &#xC11C;&#xBC84;&#xAC00; &#xBD99;&#xC774;&#xB294; &quot;[sockfd N] &quot; &#xC5EC;&#xC720;&#xBD84; */</span></span>
+<span class="hljs-preprocessor">#<span class="hljs-keyword">define</span> MAX_CONN    <span class="hljs-number">100</span></span>
 
-<span class="hljs-function"><span class="hljs-keyword">void</span>* <span class="hljs-title">runfunc</span><span class="hljs-params">(<span class="hljs-keyword">void</span> *arg)</span> 
+<span class="hljs-function"><span class="hljs-keyword">static</span> <span class="hljs-keyword">inline</span> <span class="hljs-keyword">void</span> <span class="hljs-title">error_exit</span><span class="hljs-params">(<span class="hljs-keyword">const</span> <span class="hljs-keyword">char</span> *msg)</span>
 </span>{
-    <span class="hljs-keyword">const</span> <span class="hljs-keyword">int</span> epollfd = (<span class="hljs-keyword">intptr_t</span>)arg;
-    <span class="hljs-keyword">struct</span> epoll_event events[<span class="hljs-number">1</span>];
-    <span class="hljs-keyword">char</span> buf[<span class="hljs-number">1024</span>];
-    <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;epoll start...&quot;</span>);
-    <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>) 
-    {
-        epoll_wait(epollfd, events, <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>);
-        <span class="hljs-keyword">const</span> <span class="hljs-keyword">int</span> clientfd = events[<span class="hljs-number">0</span>].data.fd;
+    perror(msg);
+    <span class="hljs-built_in">exit</span>(EXIT_FAILURE);
+}
+<span class="hljs-keyword">static</span> <span class="hljs-keyword">int</span> clients[MAX_CONN];   <span class="hljs-comment">/* &#xC811;&#xC18D; &#xC911;&#xC778; fd &#xBAA9;&#xB85D; */</span>
+<span class="hljs-keyword">static</span> <span class="hljs-keyword">int</span> nclients;
+<span class="hljs-keyword">static</span> <span class="hljs-keyword">volatile</span> <span class="hljs-keyword">sig_atomic_t</span> running = <span class="hljs-number">1</span>;
 
-        <span class="hljs-keyword">if</span> (events[<span class="hljs-number">0</span>].events &amp; EPOLLHUP) {     <span class="hljs-comment">// client &#xAC00; &#xC5F0;&#xACB0;&#xC774; close &#xB410;&#xC744;&#xACBD;&#xC6B0;</span>
-            epoll_ctl(epollfd, EPOLL_CTL_DEL, clientfd, <span class="hljs-literal">NULL</span>);
-            clist[clientfd] = <span class="hljs-number">0</span>;
-            close(clientfd);
-            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;DELE &lt;&lt;&lt; sockfd %d\n&quot;</span>, clientfd);
-        } 
-        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (events[<span class="hljs-number">0</span>].events &amp; EPOLLIN) {     <span class="hljs-comment">// client &#xB85C;&#xBD80;&#xD130; &#xC785;&#xB825;&#xC774; &#xC788;&#xC744;&#xACBD;&#xC6B0;</span>
-            <span class="hljs-keyword">int</span> sc = <span class="hljs-built_in">sprintf</span>(buf, <span class="hljs-string">&quot;[ sockfd %d ] &quot;</span>, clientfd);
-            <span class="hljs-keyword">int</span> rc = read(clientfd, buf + sc, <span class="hljs-keyword">sizeof</span>(buf) - sc - <span class="hljs-number">1</span>);
-            rc += sc;
-            buf[rc] = <span class="hljs-string">&apos;\0&apos;</span>;
-            <span class="hljs-built_in">fputs</span>(buf, <span class="hljs-built_in">stdout</span>);
-            <span class="hljs-keyword">for</span> (<span class="hljs-keyword">int</span> fd = <span class="hljs-number">5</span>; fd &lt;= CUR_MAX; fd++)
-                <span class="hljs-keyword">if</span> (clist[fd] == <span class="hljs-number">1</span>) write(fd, buf, rc);
-        } 
-    }
-    <span class="hljs-keyword">return</span> <span class="hljs-literal">NULL</span>;
+<span class="hljs-function"><span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title">on_signal</span><span class="hljs-params">(<span class="hljs-keyword">int</span> sig)</span> </span>{ (<span class="hljs-keyword">void</span>)sig; running = <span class="hljs-number">0</span>; }
+
+<span class="hljs-function"><span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title">remove_client</span><span class="hljs-params">(<span class="hljs-keyword">int</span> idx)</span>
+</span>{
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;DELE &lt;&lt;&lt; sockfd %d\n&quot;</span>, clients[idx]);
+    close(clients[idx]);                 <span class="hljs-comment">/* epoll &#xC5D0;&#xC11C;&#xB3C4; &#xC790;&#xB3D9; &#xC81C;&#xAC70; */</span>
+    clients[idx] = clients[--nclients];  <span class="hljs-comment">/* &#xB9C8;&#xC9C0;&#xB9C9; &#xD56D;&#xBAA9;&#xC73C;&#xB85C; &#xBE48;&#xC790;&#xB9AC; &#xCC44;&#xC6C0; */</span>
 }
 
-<span class="hljs-function"><span class="hljs-keyword">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> 
+<span class="hljs-function"><span class="hljs-keyword">static</span> <span class="hljs-keyword">int</span> <span class="hljs-title">find_client</span><span class="hljs-params">(<span class="hljs-keyword">int</span> fd)</span>
 </span>{
-    <span class="hljs-keyword">const</span> <span class="hljs-keyword">int</span> sockfd = socket(AF_UNIX, SOCK_SEQPACKET, <span class="hljs-number">0</span>);
-    <span class="hljs-keyword">struct</span> sockaddr_un addr_un = {
-        .sun_family  = AF_UNIX,
-        .sun_path    = <span class="hljs-string">&quot;server.sock&quot;</span>,
-    };
-    <span class="hljs-keyword">if</span> (bind(sockfd, (<span class="hljs-keyword">struct</span> sockaddr *)&amp;addr_un, <span class="hljs-keyword">sizeof</span>(addr_un)) == -<span class="hljs-number">1</span>)
-        error_exit(<span class="hljs-string">&quot;ERROR: bind()&quot;</span>);
-    listen(sockfd, <span class="hljs-number">10</span>);
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">int</span> i = <span class="hljs-number">0</span>; i &lt; nclients; i++)
+        <span class="hljs-keyword">if</span> (clients[i] == fd) <span class="hljs-keyword">return</span> i;
+    <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>;
+}
 
-    <span class="hljs-keyword">const</span> <span class="hljs-keyword">int</span> epollfd = epoll_create(<span class="hljs-number">1</span>);
-    <span class="hljs-keyword">struct</span> epoll_event ev = { .events = EPOLLIN | EPOLLHUP };
+<span class="hljs-function"><span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title">broadcast</span><span class="hljs-params">(<span class="hljs-keyword">const</span> <span class="hljs-keyword">char</span> *msg, size_t len)</span>
+</span>{
+    <span class="hljs-comment">/* &#xB3C4;&#xC911;&#xC5D0; &#xC0AD;&#xC81C;&#xD574;&#xB3C4; &#xC548;&#xC804;&#xD558;&#xB3C4;&#xB85D; &#xB4A4;&#xC5D0;&#xC11C;&#xBD80;&#xD130; &#xC21C;&#xD68C; */</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">int</span> i = nclients - <span class="hljs-number">1</span>; i &gt;= <span class="hljs-number">0</span>; i--)
+        <span class="hljs-keyword">if</span> (send(clients[i], msg, len, MSG_NOSIGNAL | MSG_DONTWAIT) &lt; <span class="hljs-number">0</span>)
+            remove_client(i);   <span class="hljs-comment">/* &#xB04A;&#xACBC;&#xAC70;&#xB098; &#xB108;&#xBB34; &#xB290;&#xB9B0; &#xD074;&#xB77C;&#xC774;&#xC5B8;&#xD2B8; */</span>
+}
 
-    <span class="hljs-keyword">pthread_t</span> thread;
-    pthread_create(&amp;thread, <span class="hljs-literal">NULL</span>, runfunc, (<span class="hljs-keyword">void</span> *)(<span class="hljs-keyword">intptr_t</span>)epollfd);
-    pthread_detach(thread);
+<span class="hljs-function"><span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title">accept_client</span><span class="hljs-params">(<span class="hljs-keyword">int</span> epollfd, <span class="hljs-keyword">int</span> listenfd)</span>
+</span>{
+    <span class="hljs-keyword">int</span> fd = accept(listenfd, <span class="hljs-literal">NULL</span>, <span class="hljs-literal">NULL</span>);
+    <span class="hljs-keyword">if</span> (fd &lt; <span class="hljs-number">0</span>) { perror(<span class="hljs-string">&quot;accept&quot;</span>); <span class="hljs-keyword">return</span>; }
 
-    <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>) {
-        <span class="hljs-keyword">const</span> <span class="hljs-keyword">int</span> conn_sock = accept(sockfd, <span class="hljs-literal">NULL</span>, <span class="hljs-literal">NULL</span>);    <span class="hljs-comment">// &#xC0C8;&#xB85C; client &#xAC00; &#xC811;&#xC18D;&#xD558;&#xBA74;</span>
-        clist[conn_sock] = <span class="hljs-number">1</span>;
-        <span class="hljs-keyword">for</span> (<span class="hljs-keyword">int</span> i = MAX_CONN - <span class="hljs-number">1</span>; i &gt; <span class="hljs-number">4</span>; i--) 
-            <span class="hljs-keyword">if</span> (clist[i] == <span class="hljs-number">1</span>) { CUR_MAX = i; <span class="hljs-keyword">break</span>; }
-        ev.data.fd = conn_sock;
-        epoll_ctl(epollfd, EPOLL_CTL_ADD, conn_sock, &amp;ev);   <span class="hljs-comment">// epoll &#xC5D0; &#xB4F1;&#xB85D;</span>
-        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;CONN &gt;&gt;&gt; sockfd %d\n&quot;</span>, conn_sock);
+    <span class="hljs-keyword">if</span> (nclients == MAX_CONN) {
+        <span class="hljs-built_in">fputs</span>(<span class="hljs-string">&quot;&#xC811;&#xC18D; &#xC778;&#xC6D0; &#xCD08;&#xACFC;\n&quot;</span>, <span class="hljs-built_in">stderr</span>);
+        close(fd);
+        <span class="hljs-keyword">return</span>;
     }
+
+    <span class="hljs-keyword">struct</span> epoll_event ev = { .events = EPOLLIN, .data.fd = fd };
+    <span class="hljs-keyword">if</span> (epoll_ctl(epollfd, EPOLL_CTL_ADD, fd, &amp;ev) &lt; <span class="hljs-number">0</span>) {
+        perror(<span class="hljs-string">&quot;epoll_ctl&quot;</span>);
+        close(fd);
+        <span class="hljs-keyword">return</span>;
+    }
+    clients[nclients++] = fd;
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;CONN &gt;&gt;&gt; sockfd %d\n&quot;</span>, fd);
+}
+
+<span class="hljs-function"><span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title">handle_client</span><span class="hljs-params">(<span class="hljs-keyword">int</span> fd)</span>
+</span>{
+    <span class="hljs-keyword">int</span> idx = find_client(fd);
+    <span class="hljs-keyword">if</span> (idx &lt; <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span>;
+
+    <span class="hljs-keyword">char</span> msg[PREFIX_SIZE + MSG_SIZE + <span class="hljs-number">1</span>];   <span class="hljs-comment">/* +1: &#xAC1C;&#xD589; &#xCD94;&#xAC00;&#xC6A9; */</span>
+    <span class="hljs-keyword">int</span> sc = <span class="hljs-built_in">snprintf</span>(msg, PREFIX_SIZE, <span class="hljs-string">&quot;[ sockfd %d ] &quot;</span>, fd);
+
+    <span class="hljs-keyword">ssize_t</span> rc = recv(fd, msg + sc, MSG_SIZE, MSG_DONTWAIT);
+    <span class="hljs-keyword">if</span> (rc &lt; <span class="hljs-number">0</span> &amp;&amp; (errno == EAGAIN || errno == EINTR))
+        <span class="hljs-keyword">return</span>;             <span class="hljs-comment">/* &#xB2E4;&#xC74C; &#xC774;&#xBCA4;&#xD2B8;&#xB97C; &#xAE30;&#xB2E4;&#xB9BC; */</span>
+    <span class="hljs-keyword">if</span> (rc &lt;= <span class="hljs-number">0</span>) {          <span class="hljs-comment">/* 0: &#xC815;&#xC0C1; &#xC885;&#xB8CC;, &#xC74C;&#xC218;: &#xC624;&#xB958; */</span>
+        remove_client(idx);
+        <span class="hljs-keyword">return</span>;
+    }
+
+    <span class="hljs-keyword">size_t</span> len = (<span class="hljs-keyword">size_t</span>)sc + (<span class="hljs-keyword">size_t</span>)rc;
+    <span class="hljs-keyword">if</span> (msg[len - <span class="hljs-number">1</span>] != <span class="hljs-string">&apos;\n&apos;</span>)
+        msg[len++] = <span class="hljs-string">&apos;\n&apos;</span>;
+
+    fwrite(msg, <span class="hljs-number">1</span>, len, <span class="hljs-built_in">stdout</span>);
+    broadcast(msg, len);
+}
+
+<span class="hljs-function"><span class="hljs-keyword">int</span> <span class="hljs-title">main</span><span class="hljs-params">(<span class="hljs-keyword">void</span>)</span>
+</span>{
+    setvbuf(<span class="hljs-built_in">stdout</span>, <span class="hljs-literal">NULL</span>, _IOLBF, <span class="hljs-number">0</span>);
+
+    <span class="hljs-keyword">struct</span> sigaction sa;
+    <span class="hljs-built_in">memset</span>(&amp;sa, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(sa));
+    sa.sa_handler = on_signal;          <span class="hljs-comment">/* SA_RESTART &#xC5C6;&#xC774;: epoll_wait &#xC911;&#xB2E8; */</span>
+    sigaction(SIGINT, &amp;sa, <span class="hljs-literal">NULL</span>);
+    sigaction(SIGTERM, &amp;sa, <span class="hljs-literal">NULL</span>);
+
+    <span class="hljs-keyword">int</span> listenfd = socket(AF_UNIX, SOCK_SEQPACKET, <span class="hljs-number">0</span>);
+    <span class="hljs-keyword">if</span> (listenfd &lt; <span class="hljs-number">0</span>) error_exit(<span class="hljs-string">&quot;socket&quot;</span>);
+
+    <span class="hljs-keyword">struct</span> sockaddr_un addr = { .sun_family = AF_UNIX, .sun_path = SOCK_PATH };
+    unlink(SOCK_PATH);                  <span class="hljs-comment">/* &#xC774;&#xC804; &#xC2E4;&#xD589;&#xC774; &#xB0A8;&#xAE34; &#xD30C;&#xC77C; &#xC0AD;&#xC81C; */</span>
+    <span class="hljs-keyword">if</span> (bind(listenfd, (<span class="hljs-keyword">struct</span> sockaddr *)&amp;addr, <span class="hljs-keyword">sizeof</span>(addr)) &lt; <span class="hljs-number">0</span>)
+        error_exit(<span class="hljs-string">&quot;bind&quot;</span>);
+    <span class="hljs-keyword">if</span> (listen(listenfd, <span class="hljs-number">10</span>) &lt; <span class="hljs-number">0</span>) error_exit(<span class="hljs-string">&quot;listen&quot;</span>);
+
+    <span class="hljs-keyword">int</span> epollfd = epoll_create1(<span class="hljs-number">0</span>);
+    <span class="hljs-keyword">if</span> (epollfd &lt; <span class="hljs-number">0</span>) error_exit(<span class="hljs-string">&quot;epoll_create1&quot;</span>);
+
+    <span class="hljs-keyword">struct</span> epoll_event ev = { .events = EPOLLIN, .data.fd = listenfd };
+    <span class="hljs-keyword">if</span> (epoll_ctl(epollfd, EPOLL_CTL_ADD, listenfd, &amp;ev) &lt; <span class="hljs-number">0</span>)
+        error_exit(<span class="hljs-string">&quot;epoll_ctl&quot;</span>);
+
+    <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;epoll start...&quot;</span>);
+    <span class="hljs-keyword">while</span> (running) {
+        <span class="hljs-comment">/* &#xD558;&#xB098;&#xC529; &#xCC98;&#xB9AC;: &#xC0AD;&#xC81C;&#xB41C; fd &#xC758; &#xB0A8;&#xC740; &#xC774;&#xBCA4;&#xD2B8;&#xB97C; &#xC2E0;&#xACBD; &#xC4F0;&#xC9C0; &#xC54A;&#xC544;&#xB3C4; &#xB428; */</span>
+        <span class="hljs-keyword">int</span> n = epoll_wait(epollfd, &amp;ev, <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>);
+        <span class="hljs-keyword">if</span> (n &lt; <span class="hljs-number">0</span>) {
+            <span class="hljs-keyword">if</span> (errno == EINTR) <span class="hljs-keyword">continue</span>;
+            error_exit(<span class="hljs-string">&quot;epoll_wait&quot;</span>);
+        }
+        <span class="hljs-keyword">if</span> (ev.data.fd == listenfd)
+            accept_client(epollfd, listenfd);
+        <span class="hljs-keyword">else</span>
+            handle_client(ev.data.fd);
+    }
+
+    <span class="hljs-keyword">while</span> (nclients &gt; <span class="hljs-number">0</span>)
+        remove_client(nclients - <span class="hljs-number">1</span>);
+    close(epollfd);
+    close(listenfd);
+    unlink(SOCK_PATH);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <pre><code class="lang-c">$ cat unix_client.c
 
 <span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
 <span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
-<span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
+<span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;errno.h&gt;</span></span>
+<span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/epoll.h&gt;</span></span>
 <span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/socket.h&gt;</span></span>
 <span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/un.h&gt;</span></span>
-<span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/epoll.h&gt;</span></span>
+<span class="hljs-preprocessor">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
 
-<span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">error_exit</span><span class="hljs-params">(<span class="hljs-keyword">char</span> *msg)</span> </span>{ perror(msg); <span class="hljs-built_in">exit</span>(<span class="hljs-number">1</span>); }
+<span class="hljs-preprocessor">#<span class="hljs-keyword">define</span> SOCK_PATH   <span class="hljs-string">&quot;server.sock&quot;</span></span>
+<span class="hljs-preprocessor">#<span class="hljs-keyword">define</span> MSG_SIZE    <span class="hljs-number">1024</span></span>
+<span class="hljs-preprocessor">#<span class="hljs-keyword">define</span> PREFIX_SIZE <span class="hljs-number">32</span></span>
 
-<span class="hljs-function"><span class="hljs-keyword">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> 
+<span class="hljs-function"><span class="hljs-keyword">static</span> <span class="hljs-keyword">inline</span> <span class="hljs-keyword">void</span> <span class="hljs-title">error_exit</span><span class="hljs-params">(<span class="hljs-keyword">const</span> <span class="hljs-keyword">char</span> *msg)</span>
 </span>{
-    <span class="hljs-keyword">const</span> <span class="hljs-keyword">int</span> sockfd = socket(AF_UNIX, SOCK_SEQPACKET, <span class="hljs-number">0</span>);
-    <span class="hljs-keyword">struct</span> sockaddr_un addr_un = {
-        .sun_family  = AF_UNIX,
-        .sun_path    = <span class="hljs-string">&quot;server.sock&quot;</span>,
-    };
-    <span class="hljs-keyword">if</span> (connect(sockfd, (<span class="hljs-keyword">struct</span> sockaddr *)&amp;addr_un, <span class="hljs-keyword">sizeof</span>(addr_un)) == -<span class="hljs-number">1</span>)
-        error_exit(<span class="hljs-string">&quot;ERROR: connect()&quot;</span>);
+    perror(msg);
+    <span class="hljs-built_in">exit</span>(EXIT_FAILURE);
+}
 
-    <span class="hljs-keyword">const</span> <span class="hljs-keyword">int</span> epollfd = epoll_create(<span class="hljs-number">1</span>);              <span class="hljs-comment">// &#xC785;&#xB825;&#xC744; stdin &#xACFC; socket</span>
-    <span class="hljs-keyword">struct</span> epoll_event ev = { .events = EPOLLIN };    <span class="hljs-comment">// &#xB450; &#xAD70;&#xB370;&#xC11C; &#xBC1B;&#xC544;&#xC57C; &#xD558;&#xAE30; &#xB54C;&#xBB38;&#xC5D0;</span>
-    ev.data.fd = STDIN_FILENO;                        <span class="hljs-comment">// I/O multiplexer epoll &#xC744; &#xC0AC;&#xC6A9;</span>
-    epoll_ctl(epollfd, EPOLL_CTL_ADD, STDIN_FILENO, &amp;ev);
-    ev.data.fd = sockfd;
-    epoll_ctl(epollfd, EPOLL_CTL_ADD, sockfd, &amp;ev);
-    <span class="hljs-keyword">struct</span> epoll_event events[<span class="hljs-number">1</span>];
+<span class="hljs-function"><span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title">watch</span><span class="hljs-params">(<span class="hljs-keyword">int</span> epollfd, <span class="hljs-keyword">int</span> fd)</span>
+</span>{
+    <span class="hljs-keyword">struct</span> epoll_event ev = { .events = EPOLLIN, .data.fd = fd };
+    <span class="hljs-keyword">if</span> (epoll_ctl(epollfd, EPOLL_CTL_ADD, fd, &amp;ev) &lt; <span class="hljs-number">0</span>)
+        error_exit(<span class="hljs-string">&quot;epoll_ctl&quot;</span>);
+}
 
-    <span class="hljs-keyword">char</span> buf[<span class="hljs-number">1024</span>];
-    <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>) 
-    {
-        epoll_wait(epollfd, events, <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>);
+<span class="hljs-function"><span class="hljs-keyword">int</span> <span class="hljs-title">main</span><span class="hljs-params">(<span class="hljs-keyword">void</span>)</span>
+</span>{
+    <span class="hljs-keyword">int</span> sockfd = socket(AF_UNIX, SOCK_SEQPACKET, <span class="hljs-number">0</span>);
+    <span class="hljs-keyword">if</span> (sockfd &lt; <span class="hljs-number">0</span>) error_exit(<span class="hljs-string">&quot;socket&quot;</span>);
 
-        <span class="hljs-keyword">if</span> (events[<span class="hljs-number">0</span>].data.fd == STDIN_FILENO) {
-            <span class="hljs-keyword">int</span> rc = read(STDIN_FILENO, buf, <span class="hljs-keyword">sizeof</span>(buf));
-            <span class="hljs-keyword">if</span> (rc == <span class="hljs-number">0</span> || buf[rc - <span class="hljs-number">1</span>] != <span class="hljs-string">&apos;\n&apos;</span>) <span class="hljs-built_in">exit</span>(<span class="hljs-number">0</span>);    <span class="hljs-comment">// Ctrl-d &#xB97C; &#xB20C;&#xB800;&#xC744; &#xACBD;&#xC6B0; </span>
-            write(sockfd, buf, rc);                         <span class="hljs-comment">// (Ctrl-d &#xB294; signal &#xC774; &#xC544;&#xB2D8;)</span>
-        } 
-        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (events[<span class="hljs-number">0</span>].data.fd == sockfd) {
-            <span class="hljs-keyword">int</span> rc = read(sockfd, buf, <span class="hljs-keyword">sizeof</span>(buf));
-            <span class="hljs-keyword">if</span> (rc == <span class="hljs-number">0</span>) <span class="hljs-keyword">break</span>;
-            write(STDOUT_FILENO, buf, rc);
+    <span class="hljs-keyword">struct</span> sockaddr_un addr = { .sun_family = AF_UNIX, .sun_path = SOCK_PATH };
+    <span class="hljs-keyword">if</span> (connect(sockfd, (<span class="hljs-keyword">struct</span> sockaddr *)&amp;addr, <span class="hljs-keyword">sizeof</span>(addr)) &lt; <span class="hljs-number">0</span>)
+        error_exit(<span class="hljs-string">&quot;connect&quot;</span>);
+
+    <span class="hljs-keyword">int</span> epollfd = epoll_create1(<span class="hljs-number">0</span>);
+    <span class="hljs-keyword">if</span> (epollfd &lt; <span class="hljs-number">0</span>) error_exit(<span class="hljs-string">&quot;epoll_create1&quot;</span>);
+    watch(epollfd, STDIN_FILENO);
+    watch(epollfd, sockfd);
+
+    <span class="hljs-keyword">char</span> buf[PREFIX_SIZE + MSG_SIZE + <span class="hljs-number">1</span>];
+    <span class="hljs-keyword">for</span> (;;) {
+        <span class="hljs-keyword">struct</span> epoll_event ev;
+        <span class="hljs-keyword">if</span> (epoll_wait(epollfd, &amp;ev, <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>) &lt; <span class="hljs-number">0</span>) {
+            <span class="hljs-keyword">if</span> (errno == EINTR) <span class="hljs-keyword">continue</span>;
+            error_exit(<span class="hljs-string">&quot;epoll_wait&quot;</span>);
+        }
+
+        <span class="hljs-keyword">if</span> (ev.data.fd == STDIN_FILENO) {
+            <span class="hljs-keyword">ssize_t</span> rc = read(STDIN_FILENO, buf, MSG_SIZE);
+            <span class="hljs-keyword">if</span> (rc &lt; <span class="hljs-number">0</span>) error_exit(<span class="hljs-string">&quot;read&quot;</span>);
+            <span class="hljs-keyword">if</span> (rc == <span class="hljs-number">0</span>) {      <span class="hljs-comment">/* Ctrl-D: &#xBCF4;&#xB0B4;&#xAE30;&#xB9CC; &#xB2EB;&#xACE0; &#xB0A8;&#xC740; &#xBA54;&#xC2DC;&#xC9C0;&#xB294; &#xBC1B;&#xC74C; */</span>
+                epoll_ctl(epollfd, EPOLL_CTL_DEL, STDIN_FILENO, <span class="hljs-literal">NULL</span>);
+                shutdown(sockfd, SHUT_WR);
+            } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (send(sockfd, buf, (<span class="hljs-keyword">size_t</span>)rc, MSG_NOSIGNAL) &lt; <span class="hljs-number">0</span>) {
+                error_exit(<span class="hljs-string">&quot;send&quot;</span>);
+            }
+        } <span class="hljs-keyword">else</span> {
+            <span class="hljs-keyword">ssize_t</span> rc = recv(sockfd, buf, <span class="hljs-keyword">sizeof</span>(buf), <span class="hljs-number">0</span>);
+            <span class="hljs-keyword">if</span> (rc &lt; <span class="hljs-number">0</span>) error_exit(<span class="hljs-string">&quot;recv&quot;</span>);
+            <span class="hljs-keyword">if</span> (rc == <span class="hljs-number">0</span>) <span class="hljs-keyword">break</span>;     <span class="hljs-comment">/* &#xC11C;&#xBC84;&#xAC00; &#xC5F0;&#xACB0;&#xC744; &#xB2EB;&#xC74C; */</span>
+            <span class="hljs-keyword">if</span> (write(STDOUT_FILENO, buf, (<span class="hljs-keyword">size_t</span>)rc) &lt; <span class="hljs-number">0</span>)
+                error_exit(<span class="hljs-string">&quot;write&quot;</span>);
         }
     }
+
+    <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;&#xC5F0;&#xACB0;&#xC774; &#xC885;&#xB8CC;&#xB418;&#xC5C8;&#xC2B5;&#xB2C8;&#xB2E4;.&quot;</span>);
+    close(epollfd);
+    close(sockfd);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
-<pre><code class="lang-bash">$ gcc unix_server.c -pthread -o server
+<pre><code class="lang-bash">$ gcc unix_server.c -o server
 
 $ gcc unix_client.c -o client
 </code></pre>
